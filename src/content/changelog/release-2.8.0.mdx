@@ -17,13 +17,13 @@ We've been on a run here with these security fixes. Given the current state of s
 
 Nineteen advisories in total: 3 high, 11 medium and 5 low. Most are small on their own, but a few are serious, hence the quick follow-up release. All are fixed in this release.
 
-### Crafted requests could read any file or create an admin bot (GHSA-fppf-ghrf-8wp7)
+### Crafted requests could read any file or create an admin bot (CVE-2026-134282)
 
 The v1 API accepted XML bodies in a way that bypassed fields marked as read-only. Any logged-in user could use this to read arbitrary files on the instance, since file IDs are sequential and every attachment, avatar and data export could be reached. This file access issue goes back to 0.14.0. On instances licensed for the admin panel, they could also create a bot user with admin permissions, which meant full instance-admin access.
 
 For more details, see the [security advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-fppf-ghrf-8wp7).
 
-### Overdue-task webhooks leaked other users' private projects (GHSA-pp3p-qw5m-rgm2)
+### Overdue-task webhooks leaked other users' private projects (CVE-2026-134281)
 
 Any registered user could register a webhook for overdue tasks and, as soon as one of their own overdue tasks triggered, receive the full project records of every other user whose overdue reminder fired in the same minute, including private projects they have no access to. Since most people use the default reminder time, a webhook on the same schedule would pick up most of the instance's overdue-task projects every day. Webhook targets can point to any external server, so the data could leave the instance entirely.
 
@@ -31,10 +31,10 @@ For more details, see the [security advisory](https://github.com/go-vikunja/viku
 
 ### Data leaking through notifications, webhooks and link shares
 
-- Deleting a task included related tasks from projects the recipient cannot read in the notification and webhook payload. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-2cgh-9vgx-r9gg))
-- The link-share list showed the share creator's email address to project admins. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-8g2q-76h7-8fh7))
+- Deleting a task included related tasks from projects the recipient cannot read in the notification and webhook payload. ([CVE-2026-134280](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-2cgh-9vgx-r9gg))
+- The link-share list showed the share creator's email address to project admins. ([CVE-2026-134272](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-8g2q-76h7-8fh7))
 
-### SSO login could land you in someone else's account (GHSA-8pm4-w983-mx58)
+### SSO login could land you in someone else's account (CVE-2026-134284)
 
 If your instance has an OpenID provider with the email fallback enabled and the mailer disabled, someone could register a local account with your email address. On your first SSO login, Vikunja would link the SSO identity to that account and log you into it, and the attacker keeps password access to everything you create there.
 
@@ -44,32 +44,32 @@ For more details, see the [security advisory](https://github.com/go-vikunja/viku
 
 ### Calendar sync could be abused to overload the server
 
-- A calendar upload with a property carrying tens of thousands of parameters took seconds to minutes of CPU to parse. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-hgmr-qmpr-jg4j))
-- Rendering a task with many reminders over CalDAV got slower with each reminder added. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-p8p5-vphv-6g4f))
-- Asking for the same calendar property many times in one sync request multiplied the response size by that count. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-25jc-rq67-h3v6))
+- A calendar upload with a property carrying tens of thousands of parameters took seconds to minutes of CPU to parse. ([CVE-2026-134270](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-hgmr-qmpr-jg4j))
+- Rendering a task with many reminders over CalDAV got slower with each reminder added. ([CVE-2026-134267](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-p8p5-vphv-6g4f))
+- Asking for the same calendar property many times in one sync request multiplied the response size by that count. ([CVE-2026-134275](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-25jc-rq67-h3v6))
 
 ### Imports and exports could exhaust the server
 
-- A Planka import with duplicate list IDs multiplied memory allocations until the Vikunja server process ran out of memory. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-q472-pmpr-4h46))
-- A CSV import with duplicate label column mappings did far more work per row than it should, before the item limit kicked in. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-m7x3-5229-2qr8))
-- Exporting your data inlined the full content of related tasks once per relation, which could crash the instance with an out-of-memory error for tasks with many or circular relations. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-mmvj-p6vj-f83v))
+- A Planka import with duplicate list IDs multiplied memory allocations until the Vikunja server process ran out of memory. ([CVE-2026-134273](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-q472-pmpr-4h46))
+- A CSV import with duplicate label column mappings did far more work per row than it should, before the item limit kicked in. ([CVE-2026-134278](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-m7x3-5229-2qr8))
+- Exporting your data inlined the full content of related tasks once per relation, which could crash the instance with an out-of-memory error for tasks with many or circular relations. ([CVE-2026-134269](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-mmvj-p6vj-f83v))
 
 ### Login and 2FA
 
-- On instances with an OpenID provider configured, a crafted link could silently log your browser into the attacker's account when you opened it. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-597v-7qmv-777g))
-- A used 2FA code could be replayed in a slightly modified form within its validity window. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-cxqw-2wh9-h8c9))
+- On instances with an OpenID provider configured, a crafted link could silently log your browser into the attacker's account when you opened it. ([CVE-2026-134279](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-597v-7qmv-777g))
+- A used 2FA code could be replayed in a slightly modified form within its validity window. ([CVE-2026-134276](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-cxqw-2wh9-h8c9))
 
 ### A third-party token in the logs
 
-- A failed Trello migration logged the user's Trello API token, which was embedded in the request URL, to the application logs and Sentry. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-rwwc-w83j-9f95))
+- A failed Trello migration logged the user's Trello API token, which was embedded in the request URL, to the application logs and Sentry. ([CVE-2026-134277](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-rwwc-w83j-9f95))
 
 ### More ways to make the server fall over
 
-- A date filter with a huge business-day offset burned CPU on every request. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-4f8c-84wp-h6q5))
-- Previewing an extremely wide image could use gigabytes of memory and kill the process. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-gw9w-6587-g336))
+- A date filter with a huge business-day offset burned CPU on every request. ([CVE-2026-134266](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-4f8c-84wp-h6q5))
+- Previewing an extremely wide image could use gigabytes of memory and kill the process. ([CVE-2026-134271](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-gw9w-6587-g336))
 - A crafted task description or comment could take seconds of CPU to parse, on every edit and every notification built from it. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-5q86-52c5-vgfc), thanks to [@hhellll](https://github.com/hhellll)!)
-- Setting a project position below 0.1 triggered a recalculation of all project positions on the whole instance, once per request. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-fqwr-p5xj-xx36))
-- A crafted table in a task description using huge row or column spans could use up way more memory and CPU than what the task actually warranted, every time the task was read, exported, or synced over CalDAV. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-3598-wrmp-2pp2))
+- Setting a project position below 0.1 triggered a recalculation of all project positions on the whole instance, once per request. ([CVE-2026-134268](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-fqwr-p5xj-xx36))
+- A crafted table in a task description using huge row or column spans could use up way more memory and CPU than what the task actually warranted, every time the task was read, exported, or synced over CalDAV. ([CVE-2026-134265](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-3598-wrmp-2pp2))
 
 ## Highlights
 
