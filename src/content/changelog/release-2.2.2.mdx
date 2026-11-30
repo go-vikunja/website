@@ -25,7 +25,7 @@ This is the most severe issue in this release. Someone with just a read-only lin
 
 It's two separate bugs that chain together: link share endpoints exposed admin-level share hashes to anyone with read access (CVE-2026-33680), and the attachment endpoint didn't verify that an attachment actually belonged to the task being accessed (CVE-2026-33678).
 
-For more details, see the advisories for [CVE-2026-33680](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-8hp8-9fhr-pfm9), [CVE-2026-33678](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-jfmm-mjcp-8wq2), and the [combined chain advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-2pv8-4c52-mf8j). Thanks to [@restriction](https://github.com/restriction) for reporting these!
+For more details, see the advisories for [CVE-2026-33680](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-8hp8-9fhr-pfm9), [CVE-2026-33678](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-jfmm-mjcp-8wq2), and the [CVE-2026-56765 (combined chain)](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-2pv8-4c52-mf8j). Thanks to [@restriction](https://github.com/restriction) for reporting these!
 
 ### Disabled/locked user accounts could still authenticate (CVE-2026-33668)
 
