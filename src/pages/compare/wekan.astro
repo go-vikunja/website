@@ -11,7 +11,7 @@ const faqs = [
     },
     {
         question: 'Does Vikunja have Kanban boards like WeKan?',
-        answer: 'Yes, and more. Vikunja supports [four views](/help/views): List, Kanban, Gantt, and Table. You can switch between them anytime. Same data, different perspective.',
+        answer: 'Yes. Vikunja supports [four views](/help/views): List, Kanban, Gantt, and Table. You can switch between them anytime. Same data, different perspective.',
     },
     {
         question: 'Does Vikunja support swimlanes?',
@@ -19,7 +19,7 @@ const faqs = [
     },
     {
         question: 'Can I self-host Vikunja on the same server where WeKan runs?',
-        answer: 'Yes. Vikunja runs as a single binary or Docker container. It uses SQLite by default (no separate database server needed), or PostgreSQL/MySQL if you prefer. It\'ll use a fraction of the resources WeKan needs. See the [installation guide](/docs/installing).',
+        answer: 'Yes. Vikunja runs as a single binary or Docker container. It uses SQLite by default (no separate database server needed), or PostgreSQL/MySQL if you prefer. See the [installation guide](/docs/installing).',
     },
     {
         question: 'What about mobile access?',
@@ -58,19 +58,19 @@ export const meta = {
         <section class="max-w-3xl mx-auto mt-16 text-lg text-gray-700 dark:text-gray-300">
             <p>
                 WeKan has been one of the go-to open-source Kanban boards for a long time, and for
-                good reason. But the project has been going through a rough stretch. The v8 release
+                good reason. Its v8 release, though,
                 introduced CSS changes that
                 <a href="https://github.com/wekan/wekan/issues/6018" target="_blank" rel="nofollow noreferrer noopener" class="underline">broke desktop layouts</a>
                 for many users, and features like
-                <a href="https://github.com/wekan/wekan/issues/6255" target="_blank" rel="nofollow noreferrer noopener" class="underline">SSO</a> and
+                <a href="https://github.com/wekan/wekan/issues/6255" target="_blank" rel="nofollow noreferrer noopener" class="underline">LDAP login</a> and
                 <a href="https://github.com/wekan/wekan/issues/6265" target="_blank" rel="nofollow noreferrer noopener" class="underline">labels</a>
-                have had regressions in recent releases. Maintaining open-source software solo is hard
+                had regressions in the v8 series. Maintaining open-source software solo is hard
                 (I know the feeling), and these things happen. But if your team depends on
                 their board every day, you need something stable.
             </p>
             <p class="mt-4">
                 I built Vikunja because I wanted a self-hosted task manager I could rely on.
-                It does everything WeKan does and quite a bit more: lists, Kanban, Gantt charts,
+                It includes lists, Kanban, Gantt charts,
                 tables, CalDAV, reminders, and a full REST API. It ships as a single Go binary
                 with SQLite, so it's lightweight to run and straightforward to maintain.
             </p>
@@ -114,9 +114,9 @@ export const meta = {
                     </p>
                 </div>
                 <div>
-                    <h3 class="font-display text-xl">Four views, not just Kanban</h3>
+                    <h3 class="font-display text-xl">Four views on the same data</h3>
                     <p class="mt-2">
-                        WeKan gives you a Kanban board. Vikunja gives you
+                        WeKan's <a href="https://wekan.fi/docs/" target="_blank" rel="nofollow noreferrer noopener" class="underline">board views</a> include swimlanes, calendar, and Gantt. Vikunja gives you
                         <a href="/help/views" class="underline">List, Kanban, Gantt, and Table</a>
                         on the same data. Your project manager uses Gantt while your developers
                         use Kanban. Switch between them anytime.
@@ -175,7 +175,7 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Views</td>
                             <td class="py-3 px-4">List, Kanban, Gantt, Table</td>
-                            <td class="py-3 px-4">Kanban only</td>
+                            <td class="py-3 px-4">Kanban with swimlanes, List, Table, Calendar, Gantt, and more</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Backend</td>
@@ -185,12 +185,12 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Database</td>
                             <td class="py-3 px-4">SQLite, PostgreSQL, or MySQL</td>
-                            <td class="py-3 px-4">MongoDB (required)</td>
+                            <td class="py-3 px-4">MongoDB, or FerretDB on SQLite or another SQL database</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
-                            <td class="py-3 px-4 font-medium">RAM usage</td>
-                            <td class="py-3 px-4">~50 MB typical</td>
-                            <td class="py-3 px-4 text-balance">500 MB+ (maintainer recommends 64 GB for larger installs)</td>
+                            <td class="py-3 px-4 font-medium">Managed hosting</td>
+                            <td class="py-3 px-4">Vikunja Cloud (EU)</td>
+                            <td class="py-3 px-4 text-balance">WeKan Cloud (Finland)</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">CalDAV</td>
@@ -200,22 +200,22 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">REST API</td>
                             <td class="py-3 px-4 text-balance">All functionality available via API</td>
-                            <td class="py-3 px-4">Limited</td>
+                            <td class="py-3 px-4">Yes, with a Python client</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Reminders</td>
                             <td class="py-3 px-4">Yes</td>
-                            <td class="py-3 px-4">No</td>
+                            <td class="py-3 px-4">Due-date emails when enabled</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Due dates</td>
                             <td class="py-3 px-4 text-balance">Start date, end date, repeating</td>
-                            <td class="py-3 px-4">Due date only</td>
+                            <td class="py-3 px-4">Received, start, due, and end dates</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium text-balance">Quick add (natural language)</td>
                             <td class="py-3 px-4">Yes</td>
-                            <td class="py-3 px-4">No</td>
+                            <td class="py-3 px-4">Due dates from card titles</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Assignees</td>
@@ -230,7 +230,7 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Saved filters</td>
                             <td class="py-3 px-4">Yes</td>
-                            <td class="py-3 px-4">No</td>
+                            <td class="py-3 px-4">Named board filters</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">File attachments</td>
@@ -240,17 +240,17 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Link sharing</td>
                             <td class="py-3 px-4">Yes (read, write, admin)</td>
-                            <td class="py-3 px-4">No</td>
+                            <td class="py-3 px-4">Public board links</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">SSO / OIDC</td>
                             <td class="py-3 px-4">Yes</td>
-                            <td class="py-3 px-4">Yes (has had regressions recently)</td>
+                            <td class="py-3 px-4">Yes</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Webhooks</td>
                             <td class="py-3 px-4">Yes</td>
-                            <td class="py-3 px-4">Limited</td>
+                            <td class="py-3 px-4">Global and per-board outgoing webhooks</td>
                         </tr>
                         <tr>
                             <td class="py-3 px-4 font-medium">Import from WeKan</td>
@@ -271,11 +271,11 @@ export const meta = {
                 hosted on EU infrastructure.
             </p>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
-                The bigger difference is operational: Vikunja is a single binary with SQLite,
-                while WeKan requires MongoDB and Node.js, which means more resources on your server.
-                If you're running a homelab or a small VPS, that matters.
+                WeKan also runs a free hosted app with regular user accounts. Paid hosting in Finland
+                costs 50&nbsp;&euro; a year and adds the admin panel and a custom domain.
             </p>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
+                <a href="https://wekan.fi/saas/" target="_blank" rel="nofollow noreferrer noopener" class="underline">WeKan hosting prices</a> as of December 1, 2026.
                 See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
             </p>
         </section>
