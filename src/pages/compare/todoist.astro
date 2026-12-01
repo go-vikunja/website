@@ -7,7 +7,7 @@ import {vikunjaCloudSignupLink} from '../../helpers/vikunjaCloudLink'
 const faqs = [
     {
         question: 'Can I import my Todoist tasks into Vikunja?',
-        answer: 'Yes. Vikunja has a [built-in Todoist importer](/help/import-and-export/#import). Connect your account, pick the projects you want, and your tasks, labels, and due dates come over automatically.',
+        answer: 'Yes. Vikunja has a [built-in Todoist importer](/help/import-and-export/#import). Authorize Vikunja in your Todoist account, and it brings over your projects, tasks, labels, and due dates.',
     },
     {
         question: 'Does Vikunja have Quick Add like Todoist?',
@@ -15,7 +15,7 @@ const faqs = [
     },
     {
         question: 'Does Vikunja have reminders?',
-        answer: 'Yes, on all plans, including the free self-hosted version. Check out [how reminders work](/help/dates-and-reminders). Todoist paywalls reminders behind the Pro plan.',
+        answer: 'Yes, on all plans, including the free self-hosted version. Check out [how reminders work](/help/dates-and-reminders). Todoist\'s free Beginner plan only sends automatic reminders. Custom reminders need Pro or Business.',
     },
     {
         question: 'What about mobile apps?',
@@ -49,19 +49,17 @@ export const meta = {
 
         <section class="max-w-3xl mx-auto mt-16 text-lg text-gray-700 dark:text-gray-300">
             <p>
-                Todoist is a good task manager. Millions of people use it. But it's closed-source,
-                hosted in the US, and increasingly aggressive about what it locks behind a paywall.
+                Todoist is a good task manager. Its free Beginner plan gives you five personal projects,
+                three saved filters, list and board views, automatic reminders, and uploads up to 5 MB per file.
             </p>
             <p class="mt-4">
-                <a href="https://www.todoist.com/help/articles/usage-limits-in-todoist-e5rcSY" target="_blank" rel="nofollow noreferrer noopener" class="underline">Reminders? Paid. More than 5 projects? Paid. More than 300 tasks in a project? Paid.
-                File attachments? Paid.</a> And your data sits on Doist's servers in San Francisco
-                whether you like it or not.
+                Pro raises that to 300 projects and adds custom reminders. Paid or not, Todoist caps each project at <a href="https://www.todoist.com/help/account-and-billing/plans/usage-limits-in-todoist-e5rcSY" target="_blank" rel="nofollow noreferrer noopener" class="underline">300 active tasks on every plan</a>.
             </p>
             <p class="mt-4">
                 Vikunja gives you the same workflow you already know from Todoist:
                 lists, labels, due dates, reminders, quick add with natural language.
                 But it runs on your server. You can read every line of the code.
-                And the free self-hosted version has no limits on projects, tasks, or features.
+                And the free self-hosted version has no limits on projects or tasks.
             </p>
             <p class="mt-4">
                 If you don't want to manage a server, <a href={vikunjaCloudSignupLink('compare-todoist-intro')} class="underline">Vikunja Cloud</a>
@@ -77,9 +75,9 @@ export const meta = {
             </p>
             <div class="max-w-3xl text-gray-700 dark:text-gray-300 space-y-6">
                 <div>
-                    <h3 class="font-display text-xl">Four views, not one</h3>
+                    <h3 class="font-display text-xl">Four views on every plan</h3>
                     <p class="mt-2">
-                        Todoist is a list app. Vikunja shows the same tasks as a
+                        Todoist keeps calendar and table layouts for paid plans. Vikunja shows any project as a
                         <a href="/help/views" class="underline">list, Kanban board, Gantt chart, or table</a>.
                         Your project manager can use Gantt while your developers use Kanban.
                         Same data, different lens.
@@ -131,20 +129,20 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Views</td>
                             <td class="py-3 px-4">List, Kanban, Gantt, Table</td>
-                            <td class="py-3 px-4"><a href="https://www.todoist.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">List, Board (Calendar is paid)</a></td>
+                            <td class="py-3 px-4"><a href="https://www.todoist.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">List, Board (Calendar and Table are paid)</a></td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Reminders</td>
                             <td class="py-3 px-4">All plans</td>
-                            <td class="py-3 px-4"><a href="https://www.todoist.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">Paid only</a></td>
+                            <td class="py-3 px-4"><a href="https://www.todoist.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">Automatic on all plans, custom on paid</a></td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
-                            <td class="py-3 px-4 font-medium">Projects (free tier)</td>
+                            <td class="py-3 px-4 font-medium">Personal projects (free tier)</td>
                             <td class="py-3 px-4">Unlimited</td>
                             <td class="py-3 px-4"><a href="https://www.todoist.com/help/articles/usage-limits-in-todoist-e5rcSY" target="_blank" rel="nofollow noreferrer noopener" class="underline">5</a></td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
-                            <td class="py-3 px-4 font-medium">Tasks per project (free tier)</td>
+                            <td class="py-3 px-4 font-medium">Active tasks per project</td>
                             <td class="py-3 px-4">Unlimited</td>
                             <td class="py-3 px-4"><a href="https://www.todoist.com/help/articles/usage-limits-in-todoist-e5rcSY" target="_blank" rel="nofollow noreferrer noopener" class="underline">300</a></td>
                         </tr>
@@ -156,7 +154,7 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">File attachments</td>
                             <td class="py-3 px-4">Yes</td>
-                            <td class="py-3 px-4"><a href="https://www.todoist.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">Paid only</a></td>
+                            <td class="py-3 px-4"><a href="https://www.todoist.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">5 MB per file on Beginner, 100 MB on paid plans</a></td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Quick add (natural language)</td>
@@ -181,7 +179,7 @@ export const meta = {
                         <tr>
                             <td class="py-3 px-4 font-medium">Vendor lock-in</td>
                             <td class="py-3 px-4">None (open source, export anytime)</td>
-                            <td class="py-3 px-4"><a href="https://www.todoist.com/help/articles/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN" target="_blank" rel="nofollow noreferrer noopener" class="underline">CSV export only</a></td>
+                            <td class="py-3 px-4"><a href="https://www.todoist.com/help/articles/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN" target="_blank" rel="nofollow noreferrer noopener" class="underline">Project CSV export</a></td>
                         </tr>
                     </tbody>
                 </table>
@@ -196,12 +194,12 @@ export const meta = {
                 (40&nbsp;&euro;/year) for personal use and 5&nbsp;&euro;/user/month for teams.
             </p>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
-                For reference, <a href="https://www.todoist.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">Todoist Pro is $5/month and Business is $8/user/month</a> (billed yearly).
-                But the real difference isn't the price tag. It's that Vikunja doesn't paywall
-                basic features like reminders, attachments, and filters behind a paid plan.
+                <a href="https://www.todoist.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">Todoist Pro</a>
+                is $5 a month billed yearly ($60), or $7 billed monthly. Business is $8 per user per month
+                billed yearly ($96), or $10 billed monthly. Both exclude local tax.
             </p>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
-                Todoist prices from todoist.com as of April 2026.
+                Todoist prices from todoist.com as of December 1, 2026.
                 See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
             </p>
         </section>
@@ -209,14 +207,14 @@ export const meta = {
         <section class="max-w-3xl mx-auto mt-20">
             <h2 class="font-display text-3xl mb-6">How to switch</h2>
             <p class="text-gray-700 dark:text-gray-300">
-                Vikunja has a built-in Todoist importer. The whole process takes about 10 minutes:
+                Vikunja has a built-in Todoist importer:
             </p>
             <ol class="list-decimal list-inside space-y-3 text-gray-700 dark:text-gray-300 mt-4">
                 <li>
                     <a href="/install" class="underline">Set up Vikunja</a> (Docker, binary, or
                     <a href={vikunjaCloudSignupLink('compare-todoist-switch')} class="underline">Cloud trial</a>)
                 </li>
-                <li>Go to Settings, connect your Todoist account, and pick the projects you want</li>
+                <li>In Settings, choose Import, select Todoist, and authorize Vikunja to access your account</li>
                 <li>Your tasks, labels, and due dates come over automatically</li>
             </ol>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
