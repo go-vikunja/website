@@ -7,7 +7,7 @@ import {vikunjaCloudSignupLink} from '../../helpers/vikunjaCloudLink'
 const faqs = [
     {
         question: 'Can I import my Planka boards into Vikunja?',
-        answer: 'Yes. Planka has no native export ([open issue](https://github.com/plankanban/planka/issues/670)), only a REST API, so Vikunja\'s [Planka importer](/help/import-and-export/#importing-from-planka) talks to that API directly. You enter your Planka URL and an API key (or username and password), and it brings over projects, boards, lists, cards, labels, due dates, comments, attachments, and cover images. Checklists and custom fields land in the task description. Credentials are used for the import only and not stored.',
+        answer: 'Yes. Vikunja\'s [Planka importer](/help/import-and-export/#importing-from-planka) reads boards directly from the Planka REST API. You enter your Planka URL and an API key (or username and password), and it brings over projects, boards, lists, cards, labels, due dates, comments, attachments, and cover images. Checklists and custom fields land in the task description. Credentials are used for the import only and not stored.',
     },
     {
         question: 'Is SSO really free in Vikunja?',
@@ -152,8 +152,8 @@ export const meta = {
                     <p class="mt-2">
                         Vikunja has a <a href="/help/import-and-export/#export" class="underline">full data export</a>
                         built in: projects, tasks, attachments, everything in one ZIP. If you ever
-                        want to leave, you can. Planka currently has
-                        <a href="https://github.com/plankanban/planka/issues/670" target="_blank" rel="nofollow noreferrer noopener" class="underline">no native export</a>.
+                        want to leave, you can. Planka Community has
+                        <a href="https://github.com/plankanban/planka/issues/670" target="_blank" rel="nofollow noreferrer noopener" class="underline">no native board export</a>, and Pro only exports boards as PDF or HTML.
                     </p>
                 </div>
                 <div>
@@ -219,7 +219,7 @@ export const meta = {
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Importers</td>
-                            <td class="py-3 px-4 text-balance">Trello, WeKan, Todoist, TickTick, Microsoft To Do, CSV</td>
+                            <td class="py-3 px-4 text-balance">Planka, Trello, WeKan, Todoist, TickTick, Microsoft To Do, CSV</td>
                             <td class="py-3 px-4">Trello</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
@@ -265,10 +265,15 @@ export const meta = {
         <section class="max-w-3xl mx-auto mt-20">
             <h2 class="font-display text-3xl mb-6" id="planka-pro-pricing">Pricing</h2>
             <p class="text-gray-700 dark:text-gray-300">
-                Both are free to self-host. Since 2.2.0, SSO is part of Planka Pro, which starts at
-                7.20&nbsp;&euro; per user per month (self-hosted, billed yearly) and is sold to
-                organizations only. Vikunja <a href="/pro" class="underline">Pro</a> adds features
-                on top, but OIDC and LDAP stay free.
+                Vikunja and Planka Community are both free to self-host. The difference is SSO: Vikunja
+                includes OIDC and LDAP for free, while Planka only has OIDC in Pro. Planka Pro, self-hosted
+                or hosted, is sold to organizations with a five-seat minimum, and each seat comes with five guests.
+            </p>
+            <p class="text-gray-700 dark:text-gray-300 mt-4">
+                At five seats, self-hosted Planka Pro is 2.30&nbsp;&euro; per user per month billed yearly
+                (138&nbsp;&euro; a year), or 2.50&nbsp;&euro; billed monthly. Hosted Pro is 3.59&nbsp;&euro; billed yearly
+                (215.40&nbsp;&euro; a year), or 3.90&nbsp;&euro; billed monthly. Teams of 250 or more can ask
+                for Enterprise pricing.
             </p>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
                 Trying Planka Pro on an existing install? The upgrade is one-way, and an expired trial
@@ -282,7 +287,7 @@ export const meta = {
             </p>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
                 Planka prices from <a href="https://planka.app/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">planka.app</a>
-                as of November 2026, net of VAT. See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
+                as of December 1, 2026, excluding VAT. See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
             </p>
         </section>
 
@@ -290,7 +295,7 @@ export const meta = {
             <h2 class="font-display text-3xl mb-6">How to switch</h2>
             <p class="text-gray-700 dark:text-gray-300">
                 Vikunja's Planka importer connects to your running Planka instance, so you don't need
-                an export file (Planka doesn't have one anyway):
+                an export file:
             </p>
             <ol class="list-decimal list-inside space-y-3 text-gray-700 dark:text-gray-300 mt-4">
                 <li>
