@@ -10,7 +10,7 @@ const faqs = [
     },
     {
         question: 'Can I import from Notion?',
-        answer: 'There\'s no direct importer, but you can export Notion databases as CSV and restructure them in Vikunja. If you\'re also on Todoist or Trello, those have [built-in importers](/help/import-and-export/#import).',
+        answer: 'Yes, through CSV. Export your Notion task database as CSV and upload it to the [Vikunja CSV importer](/help/import-and-export/#importing-from-csv). Map the task name to Title, then pick which dates, labels, and other columns to bring along.',
     },
     {
         question: 'Does Vikunja have docs or a wiki?',
@@ -20,7 +20,7 @@ const faqs = [
 
 export const meta = {
 	title: 'Vikunja vs Notion: Fast Task Management You Can Self-Host',
-	description: 'Notion alternative for teams that just need task management. Four views, sub-100ms speed, self-hostable. No bloat, no slow loading, no US-only data.',
+	description: 'Notion alternative for teams that just need task management. List, Kanban, Gantt, and table views, free to self-host or hosted in the EU.',
 }
 ---
 <Layout {...meta}>
@@ -38,7 +38,7 @@ export const meta = {
                 Vikunja vs Notion
             </h1>
             <p class="mt-4 text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto text-balance">
-                A task manager that loads in milliseconds, not seconds.
+                For teams that only open Notion to track tasks.
             </p>
         </div>
 
@@ -48,17 +48,14 @@ export const meta = {
                 And if you need all of that, it's a reasonable choice.
             </p>
             <p class="mt-4">
-                But if what you actually need is a task manager?
-                Notion is slow. Pages take seconds to load. The mobile app is sluggish.
-                And you're paying <a href="https://www.notion.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">$10-18/user/month</a> for a tool where you mostly use one feature.
+                If your team uses <a href="https://www.notion.com/pricing/us" target="_blank" rel="nofollow noreferrer noopener" class="underline">Notion Plus or Business</a> mostly for tasks, every seat still pays for the docs, wikis, and databases you don't use.
             </p>
             <p class="mt-4">
                 Vikunja does task management. That's it.
                 <a href="/help/views" class="underline">List view, Kanban, Gantt, table</a>.
-                Every interaction takes less than 100ms. It's fast because it's focused.
             </p>
             <p class="mt-4">
-                It's also open-source and self-hostable. Notion keeps your data on US servers
+                It's also open-source and self-hostable. Notion stores workspace data in the US by default
                 (<a href="https://www.notion.com/help/data-residency" target="_blank" rel="nofollow noreferrer noopener" class="underline">EU residency is Enterprise-only</a>). Vikunja lets you run it wherever you want,
                 or use our Cloud on EU infrastructure.
             </p>
@@ -86,9 +83,9 @@ export const meta = {
                             <td class="py-3 px-4">Everything (docs, wiki, databases, tasks)</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
-                            <td class="py-3 px-4 font-medium">Speed</td>
-                            <td class="py-3 px-4">&lt;100ms interactions</td>
-                            <td class="py-3 px-4">Multi-second page loads</td>
+                            <td class="py-3 px-4 font-medium">Single sign-on</td>
+                            <td class="py-3 px-4">OpenID Connect and LDAP on free self-hosted instances</td>
+                            <td class="py-3 px-4">SAML SSO on Business and Enterprise</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Self-hostable</td>
@@ -103,7 +100,7 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Task views</td>
                             <td class="py-3 px-4">List, Kanban, Gantt, Table</td>
-                            <td class="py-3 px-4">List, Board, Calendar, Timeline, Gallery</td>
+                            <td class="py-3 px-4">Table, List, Board, Calendar, Timeline, Gallery</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Reminders</td>
@@ -145,7 +142,10 @@ export const meta = {
             <p class="text-gray-700 dark:text-gray-300">
                 Self-hosted Vikunja is free. <a href="/pricing" class="underline">Vikunja Cloud</a>
                 starts at 4&nbsp;&euro;/month for personal use and 5&nbsp;&euro;/user/month for teams.
-                <a href="https://www.notion.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">Notion Plus starts at $10/user/month, Business at $18/user/month</a> (billed yearly).
+                Notion has a free plan.
+                <a href="https://www.notion.com/pricing/us" target="_blank" rel="nofollow noreferrer noopener" class="underline">Notion Plus</a>
+                is $10 per seat per month billed yearly, or $12 billed monthly. Business is $20, or $24
+                monthly. Enterprise is quote-only.
             </p>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
                 But these are different tools solving different problems. If you need a full workspace
@@ -154,7 +154,7 @@ export const meta = {
                 regardless of what it costs.
             </p>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
-                Notion prices from notion.com as of April 2026.
+                Notion prices from notion.com as of December 1, 2026.
                 See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
             </p>
         </section>
