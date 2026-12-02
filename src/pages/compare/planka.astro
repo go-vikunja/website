@@ -106,11 +106,11 @@ export const meta = {
                     <a href="https://github.com/plankanban/planka/releases/tag/v2.3.0" target="_blank" rel="nofollow noreferrer noopener" class="underline">Version 2.3.0</a>
                     (November 2026) added saved board filters, comment replies, @mentions in
                     card descriptions, project- and account-scoped webhooks, and a batch of security
-                    hardening. 2.3.1 followed a day later with a crash fix.
+                    hardening. 2.3.1 followed a day later with a crash fix and is still the latest release.
                 </li>
             </ul>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
-                As of November 2026.
+                As of December 2026.
             </p>
         </section>
 
@@ -190,7 +190,7 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">License</td>
                             <td class="py-3 px-4">AGPL-3, no CLA</td>
-                            <td class="py-3 px-4 text-balance">Community: source-available <a href="https://github.com/plankanban/planka/blob/master/LICENSES/PLANKA%20Community%20License%20EN.md" target="_blank" rel="nofollow noreferrer noopener" class="underline">PLANKA Community License</a> (fair-code, <a href="https://github.com/plankanban/planka/blob/master/LICENSES/PLANKA%20License%20Guide%20EN.md" target="_blank" rel="nofollow noreferrer noopener" class="underline">not OSI open source</a>); Pro: commercial license; contributors sign a <a href="https://github.com/plankanban/planka/blob/master/CONTRIBUTOR_LICENSE_AGREEMENT.md" target="_blank" rel="nofollow noreferrer noopener" class="underline">CLA</a></td>
+                            <td class="py-3 px-4 text-balance">Community: source-available <a href="https://github.com/plankanban/planka/blob/master/LICENSES/PLANKA%20Community%20License%20EN.md" target="_blank" rel="nofollow noreferrer noopener" class="underline">PLANKA Community License</a> (fair-code, <a href="https://github.com/plankanban/planka/blob/master/LICENSES/PLANKA%20License%20Guide%20EN.md#is-planka-open-source" target="_blank" rel="nofollow noreferrer noopener" class="underline">not OSI open source</a>); Pro: commercial license; contributors sign a <a href="https://github.com/plankanban/planka/blob/master/CONTRIBUTOR_LICENSE_AGREEMENT.md" target="_blank" rel="nofollow noreferrer noopener" class="underline">CLA</a></td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Self-hostable</td>
@@ -215,7 +215,7 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Data export</td>
                             <td class="py-3 px-4 text-balance">Full export (projects, tasks, attachments)</td>
-                            <td class="py-3 px-4 text-balance">Community: no native export (<a href="https://github.com/plankanban/planka/issues/670" target="_blank" rel="nofollow noreferrer noopener" class="underline">issue #670</a>), REST API only. PDF and HTML export are <a href="https://planka.app/features" target="_blank" rel="nofollow noreferrer noopener" class="underline">Pro only</a></td>
+                            <td class="py-3 px-4 text-balance">Community: no native export (<a href="https://github.com/plankanban/planka/issues/670" target="_blank" rel="nofollow noreferrer noopener" class="underline">issue #670</a>), only the REST API and a database backup script. PDF and HTML export are <a href="https://planka.app/features" target="_blank" rel="nofollow noreferrer noopener" class="underline">Pro only</a></td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Importers</td>
@@ -271,23 +271,23 @@ export const meta = {
             </p>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
                 At five seats, self-hosted Planka Pro is 2.30&nbsp;&euro; per user per month billed yearly
-                (138&nbsp;&euro; a year), or 2.50&nbsp;&euro; billed monthly. Hosted Pro is 3.59&nbsp;&euro; billed yearly
+                (138&nbsp;&euro; a year), or 2.50&nbsp;&euro; billed monthly. Hosted Pro runs in Germany and is 3.59&nbsp;&euro; billed yearly
                 (215.40&nbsp;&euro; a year), or 3.90&nbsp;&euro; billed monthly. Teams of 250 or more can ask
                 for Enterprise pricing.
             </p>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
-                Trying Planka Pro on an existing install? The upgrade is one-way, and an expired trial
-                hides your boards until you buy a key, so test on a copy
+                Trying Planka Pro on an existing install? The upgrade is one-way, and once the 30-day trial
+                expires your boards are hidden until you buy a key, so test on a copy
                 (<a href="https://planka.app/trial" target="_blank" rel="nofollow noreferrer noopener" class="underline">Planka's trial page</a>).
             </p>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
                 If you'd rather not manage a server, <a href="/pricing" class="underline">Vikunja Cloud</a>
                 starts at 4&nbsp;&euro;/month for personal use and 5&nbsp;&euro;/user/month for teams,
-                hosted on EU infrastructure.
+                including VAT and hosted on EU infrastructure.
             </p>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
                 Planka prices from <a href="https://planka.app/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">planka.app</a>
-                as of December 1, 2026, excluding VAT. See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
+                as of December 2, 2026, excluding VAT. See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
             </p>
         </section>
 
@@ -339,8 +339,8 @@ export const meta = {
             </p>
             <CloudOrSelfHosted />
             <p class="-mt-20 text-gray-600 dark:text-gray-400 max-w-lg mx-auto text-balance">
-                Running it for a team? <a href="/pro" class="underline">Vikunja Pro</a> adds audit logs, an
-                admin panel, and time tracking to your self-hosted instance. Need to bring it to work?
+                Running it for a team? <a href="/pro" class="underline">Vikunja Pro</a> adds an admin panel
+                and time tracking to your self-hosted instance, plus audit logs from the Business plan up. Need to bring it to work?
                 <a href="/convince" class="underline">Here's what to show your boss</a>.
             </p>
         </div>
