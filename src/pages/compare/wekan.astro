@@ -7,7 +7,7 @@ import {vikunjaCloudSignupLink} from '../../helpers/vikunjaCloudLink'
 const faqs = [
     {
         question: 'Can I import my WeKan boards into Vikunja?',
-        answer: 'Yes. Export your WeKan board as JSON (board menu > Export board > JSON), then upload it on Vikunja\'s [import page](/help/import-and-export/#importing-from-wekan). Tasks, labels, and buckets all come across in one go.',
+        answer: 'Yes. Export your WeKan board as JSON (Board Settings > Export > JSON), then upload it on Vikunja\'s [import page](/help/import-and-export/#importing-from-wekan). Tasks, labels, and buckets all come across in one go.',
     },
     {
         question: 'Does Vikunja have Kanban boards like WeKan?',
@@ -27,7 +27,7 @@ const faqs = [
     },
     {
         question: 'Will my WeKan data come across cleanly?',
-        answer: 'The importer brings over your tasks, labels, and buckets. You\'ll want to double-check a board or two after import, but in most cases everything lands where you expect it.',
+        answer: 'Each board becomes a Vikunja project. Lists become buckets, cards become tasks, and labels, checklists, comments, and dates come along. You\'ll want to double-check a board or two after import, but in most cases everything lands where you expect it.',
     },
 ]
 
@@ -64,9 +64,13 @@ export const meta = {
                 for many users, and features like
                 <a href="https://github.com/wekan/wekan/issues/6255" target="_blank" rel="nofollow noreferrer noopener" class="underline">LDAP login</a> and
                 <a href="https://github.com/wekan/wekan/issues/6265" target="_blank" rel="nofollow noreferrer noopener" class="underline">labels</a>
-                had regressions in the v8 series. Maintaining open-source software solo is hard
-                (I know the feeling), and these things happen. But if your team depends on
-                their board every day, you need something stable.
+                had regressions in the v8 series. Those issues are closed now, and WeKan has
+                moved on to v13 with a new release almost every day: more than 35 since early
+                November 2026, according to its
+                <a href="https://github.com/wekan/wekan/blob/main/CHANGELOG-big.md" target="_blank" rel="nofollow noreferrer noopener" class="underline">changelog</a>.
+                Maintaining open-source software solo is hard (I know the feeling), and that
+                pace brings a lot of new features. But if your team depends on their board
+                every day, you need something stable.
             </p>
             <p class="mt-4">
                 I built Vikunja because I wanted a self-hosted task manager I could rely on.
@@ -116,9 +120,10 @@ export const meta = {
                 <div>
                     <h3 class="font-display text-xl">Four views on the same data</h3>
                     <p class="mt-2">
-                        WeKan's <a href="https://wekan.fi/docs/" target="_blank" rel="nofollow noreferrer noopener" class="underline">board views</a> include swimlanes, calendar, and Gantt. Vikunja gives you
-                        <a href="/help/views" class="underline">List, Kanban, Gantt, and Table</a>
-                        on the same data. Your project manager uses Gantt while your developers
+                        WeKan's <a href="https://github.com/wekan/wekan/blob/main/docs/Features/Board-Header/README.md" target="_blank" rel="nofollow noreferrer noopener" class="underline">Board View menu</a>
+                        has more than 50 views, from swimlanes and calendars to Gantt charts and Scrum reports.
+                        Vikunja keeps it to <a href="/help/views" class="underline">List, Kanban, Gantt, and Table</a>
+                        on the same data, which I think is easier to learn. Your project manager uses Gantt while your developers
                         use Kanban. Switch between them anytime.
                     </p>
                 </div>
@@ -133,8 +138,8 @@ export const meta = {
                 <div>
                     <h3 class="font-display text-xl">Lightweight to run</h3>
                     <p class="mt-2">
-                        Vikunja is a single Go binary. No Meteor, no Node.js runtime, no MongoDB.
-                        It runs on SQLite by default and uses around 50 MB of RAM.
+                        Vikunja is a single Go binary. There's no Meteor app, Node.js runtime, or
+                        FerretDB layer to keep up to date, and it runs on SQLite by default.
                         It'll happily run on a Raspberry Pi alongside the rest of your homelab.
                     </p>
                 </div>
@@ -175,7 +180,7 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Views</td>
                             <td class="py-3 px-4">List, Kanban, Gantt, Table</td>
-                            <td class="py-3 px-4">Kanban with swimlanes, List, Table, Calendar, Gantt, and more</td>
+                            <td class="py-3 px-4">Swimlanes, Lists, Table, Calendar, Gantt, Scrum, and 40+ more</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Backend</td>
@@ -185,7 +190,7 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Database</td>
                             <td class="py-3 px-4">SQLite, PostgreSQL, or MySQL</td>
-                            <td class="py-3 px-4">MongoDB, or FerretDB on SQLite or another SQL database</td>
+                            <td class="py-3 px-4">FerretDB on SQLite (default) or PostgreSQL, or MongoDB</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Managed hosting</td>
@@ -195,7 +200,7 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">CalDAV</td>
                             <td class="py-3 px-4">Yes</td>
-                            <td class="py-3 px-4">No</td>
+                            <td class="py-3 px-4">Due-date sync to a CalDAV calendar</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">REST API</td>
@@ -205,12 +210,12 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Reminders</td>
                             <td class="py-3 px-4">Yes</td>
-                            <td class="py-3 px-4">Due-date emails when enabled</td>
+                            <td class="py-3 px-4">Card reminders (since v13.38)</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Due dates</td>
                             <td class="py-3 px-4 text-balance">Start date, end date, repeating</td>
-                            <td class="py-3 px-4">Received, start, due, and end dates</td>
+                            <td class="py-3 px-4">Received, start, due, and end dates, repeating</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium text-balance">Quick add (natural language)</td>
@@ -244,8 +249,8 @@ export const meta = {
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">SSO / OIDC</td>
-                            <td class="py-3 px-4">Yes</td>
-                            <td class="py-3 px-4">Yes</td>
+                            <td class="py-3 px-4">OIDC, LDAP</td>
+                            <td class="py-3 px-4">OIDC, LDAP, SAML</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Webhooks</td>
@@ -272,10 +277,13 @@ export const meta = {
             </p>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
                 WeKan also runs a free hosted app with regular user accounts. Paid hosting in Finland
-                costs 50&nbsp;&euro; a year and adds the admin panel and a custom domain.
+                is 50&nbsp;&euro; a year, billed yearly only, and adds the admin panel and a custom domain.
+                It's sold to businesses only, and payments are final with no refunds.
             </p>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
-                <a href="https://wekan.fi/saas/" target="_blank" rel="nofollow noreferrer noopener" class="underline">WeKan hosting prices</a> as of December 1, 2026.
+                <a href="https://wekan.fi/saas/" target="_blank" rel="nofollow noreferrer noopener" class="underline">WeKan hosting prices</a> as of December 2, 2026. WeKan's prices exclude VAT
+                (<a href="https://wekan.fi/commercial-support/" target="_blank" rel="nofollow noreferrer noopener" class="underline">billing terms</a>):
+                EU business customers pay 0% under reverse charge, Finnish customers add 25.5%.
                 See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
             </p>
         </section>
@@ -290,7 +298,7 @@ export const meta = {
                     <a href="/docs/installing" class="underline">Set up Vikunja</a> (Docker, binary, or
                     <a href={vikunjaCloudSignupLink('compare-wekan-switch')} class="underline">start a free Cloud trial</a>)
                 </li>
-                <li>In WeKan, export each board as JSON (board menu &gt; Export board &gt; JSON)</li>
+                <li>In WeKan, export each board as JSON (Board Settings &gt; Export &gt; JSON)</li>
                 <li>In Vikunja, go to the import page and upload your JSON files</li>
                 <li>Your tasks, labels, and buckets come across automatically</li>
             </ol>
