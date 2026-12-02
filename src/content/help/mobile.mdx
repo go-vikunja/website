@@ -1,0 +1,156 @@
+---
+title: Mobile App
+slug: mobile
+description: >-
+  Get the Vikunja app for Android and iOS, sign in to your server, work offline,
+  get reminders and widgets, delete your account and report a bug.
+---
+import Callout from '../../components/Callout.astro';
+
+<Callout type="warning">
+We're still working on the new Vikunja app, and it isn't released yet. This page describes the app as it will be at release.
+</Callout>
+
+The Vikunja app runs on Android phones and tablets, iPhone and iPad. It keeps a copy of your projects and tasks on your device, so you can read and change them without a connection. Your changes go to your server once it's reachable again.
+
+## Get the app
+
+- **Android:** [Google Play](https://play.google.com/store/apps/details?id=io.vikunja.app). Without Google Play, install an APK from the [GitHub releases](https://github.com/go-vikunja/app/releases) or [dl.vikunja.io](https://dl.vikunja.io/app/). Pick the one for your phone's processor, usually `arm64-v8a`: it's much smaller than the one that runs on every device. Each release lists the SHA-256 of every APK and of the signing certificate. An APK installed this way doesn't update itself, so you have to install new versions yourself, security fixes included.
+- **iPhone and iPad:** coming soon.
+
+The app needs Android 7.0 or newer or iOS 15 or newer, and a server running Vikunja 2.3.0 or newer. It's free, with no ads or in-app purchases.
+
+To test new versions before they're released, join the beta on [Google Play](https://play.google.com/apps/testing/io.vikunja.app).
+
+## Signing in
+
+1. Open the app and enter the address you use to open Vikunja in your browser, for example `https://vikunja.example.com`.
+2. Tap **Continue**. The app checks the server.
+3. Tap **Continue to sign-in** and sign in on your server's page in the browser. Single sign-on works too. The app never sees your password.
+
+If your server is behind an access proxy that needs extra headers, uses its own certificate or asks for a client certificate, set that up under **Connection options** below the address field. If your server allows sign-ups and password resets, **Create account** and **Forgot password?** open its pages for them.
+
+To open a project someone shared with you by link, you don't need an account: paste the link into the address field or tap **Open a shared link**.
+
+To add another account, on the same server or a different one, tap **Add account** under **Accounts** on the **Account** tab.
+
+### Try it without a server
+
+Tap **Try the public demo** and sign in with username `demo` and password `demo`. Everyone shares this account and the demo is reset regularly, so don't enter anything personal and don't delete the account.
+
+## Working offline
+
+After the first sync, you can do this offline:
+
+- view lists, tables, timelines, filters and saved filters, and search
+- check off, create and edit tasks, including their descriptions, checklists, subtasks and relations
+- move cards on a Kanban board
+- add attachments and create labels
+
+The app sends these changes once it can reach your server. A task you've opened before also shows its attachments, reactions and comments offline, as they were when they loaded, along with the time they loaded. Images you've seen stay on your device for up to 30 days.
+
+These need a connection:
+
+- writing comments and reactions
+- deleting attachments
+- changing or deleting a label that's already on your server
+- managing projects, views, Kanban columns, teams and sharing
+
+While you're offline, a banner says so. On the **Account** tab, **Pending changes** shows how many changes are waiting and has **Send now**. **Sync problems** lists the changes the server refused, and you can try each one again or discard it. If you sign out while changes are waiting, you lose them; the app warns you first.
+
+## Working through a list
+
+Swipe a task right to check it off, or left to change its due date. With a screen reader, you'll find both in the task's actions.
+
+To change several tasks at once, touch and hold one of them, or choose **Select tasks** in the list's menu, then tap the others. The bar at the bottom checks them off, changes their due date or priority, moves them to another project or deletes them. You can undo each of these right after. Undoing a delete needs Vikunja 2.8.0 or newer. In a project you sort by hand, touching and holding a task moves it, so use **Select tasks** there.
+
+**Reschedule** next to **Overdue** moves all overdue tasks at once, either to a date and time you pick, or to today, tomorrow or next week. With those three, each task keeps its time of day, except that a task moved to today whose time has already passed goes to the end of the day.
+
+## Reminders and notifications
+
+The app schedules reminders on your device from its copy of your tasks, for each reminder and for the due time, so they work without a connection. A task created on the web reaches your device with the next sync. On Android that's about every 30 minutes while the app is closed; on iPhone and iPad it's whenever iOS allows. Opening the app syncs right away.
+
+On Vikunja 2.8.0 and newer, you get reminders and due dates for the tasks you follow: the ones you created or are assigned to, and the ones in projects you follow. To follow a task or stop its notifications, tap the bell at the top of the task (**Follow task** or **Unfollow task**). To follow a project, choose **Follow project** in its menu. Both need a connection.
+
+You can snooze a reminder from the notification for an hour or until tomorrow morning, which means your default due time, or 9:00 if you haven't set one. On iPhone and iPad you can also snooze it for ten minutes.
+
+In the **Notifications** section of the **Account** tab, you choose which notifications you get for each account. **Send a test notification** is there too.
+
+## Widgets
+
+On Android, you can add Vikunja widgets to your home screen. On iPhone and iPad with iOS 17 or newer, you can add them to the Home Screen or the Lock Screen. The list widget shows Today, the next few days, Overdue, your favorites, a project, a label or a saved filter, and you can check tasks off right in it. The other widget adds a new task. Widgets show what the app saved at its last sync.
+
+To keep task titles off the lock screen, open **App lock and privacy** on the **Account** tab.
+
+## Languages
+
+The app uses your device's language if it has a translation for it, and English otherwise. To use a different language for the app only, tap **App language** under **Appearance** on the **Account** tab. It opens your system's language setting for the app, which exists on Android 13 or newer and on iPhone and iPad. The Vikunja community translates the app on [Crowdin](https://crowdin.com/project/vikunja), and a language ships in the app once at least half of it is translated. To help, see [Translations](/docs/translations).
+
+## Known limits
+
+- The **Gantt** view is read-only. To change a task's dates, open the task.
+- The app has no time tracking yet.
+- Changing your password or email address, two-factor authentication, exporting your data and deleting your account happen on your server's web pages, which the app opens.
+- There are no keyboard shortcuts yet.
+- Yearly repeats are every 365 days, because Vikunja can't repeat by calendar year. After each 29 February, the date shifts by a day.
+- Vikunja doesn't send push notifications, so a reminder you add on the web reaches your device with the next sync.
+- Offline, comments, reactions and a task's attachments show only as they were when you last opened the task online. New ones load once you're connected.
+- A repeating task you check off while offline stays hidden, and its reminders stay silent, until the app syncs with your server and gets the task's next date.
+
+## Troubleshooting
+
+- **The app can't reach your server:** open the address in your phone's browser. If the browser warns about the certificate, add the server's certificate under **Connection options**. If the server only answers over unencrypted HTTP, the app asks before using it. If you typed the address without `https://` and the server only answered over HTTP, the app asks every time, because someone on the network could be blocking HTTPS. If your server really only uses HTTP, type the address with `http://`.
+- **This server is too old:** the app needs Vikunja 2.3.0 or newer. Ask whoever runs the server to update Vikunja.
+- **Reminders arrive late (Android):** allow exact alarms. The **Notifications** section of the **Account** tab shows **Reminders may be late** with an **Allow exact alarms** button.
+- **No notifications:** if notifications are off for the app, the **Notifications** section says so and offers **Turn on**. Then try **Send a test notification**.
+- **A change doesn't show up on the web:** check **Pending changes** and **Sync problems** on the **Account** tab.
+- **A widget shows old tasks:** open the app once. It updates the widgets after every sync.
+
+### A server behind a sign-in proxy
+
+If your Vikunja is behind Authelia, Authentik, oauth2-proxy or another proxy that makes everyone sign in first, the app's requests can't get past it: they carry Vikunja's token, not the proxy's cookie. Let the API through and keep the web pages behind the proxy. Vikunja checks every API request itself, and the app signs in through the web pages, where the proxy still asks first. Everything the app needs is under `/api/`.
+
+- **Authelia:** a rule before your other rules for the domain, with `policy: bypass` and `resources: ['^/api/.*$']`.
+- **Authentik** (proxy provider): add `^/api/.*` to **Unauthenticated Paths**.
+- **oauth2-proxy:** `--skip-auth-route='^/api/'`.
+- **Traefik with forwardAuth:** a second router for ``Host(`tasks.example.com`) && PathPrefix(`/api/`)`` with the same service and without the forwardAuth middleware.
+
+The API also handles Vikunja's own password sign-in and, if it's enabled, registration. Once `/api/` is let through, anyone who can reach your server can try a username and password there without going through the proxy. If the proxy was your only second factor, have everyone who signs in with a password turn on two-factor authentication in Vikunja's settings. If everyone signs in through OpenID Connect, you can turn off password sign-in (`auth.local.enabled: false`) and registration (`service.enableregistration: false`) in Vikunja's configuration.
+
+A proxy that only checks a header, such as Cloudflare Access with a service token, doesn't need any of this. Add the header under **Connection options**.
+
+## Delete your account
+
+Your account lives on your Vikunja server, not in the app, so you delete it there. The app takes you to the right page:
+
+1. On the **Account** tab, open **Account settings**.
+2. At the bottom, tap **Delete account**. The app explains what happens next, and **Continue in the browser** opens your server's page, where you confirm. If your account has a password, you'll need to enter it.
+3. Your server emails you a confirmation link. The account is deleted three days after you confirm. Until then, the **Account** tab shows the date and **Cancel deletion**.
+
+On the web, you do the same under [Delete account](/help/settings#delete-account) in the settings.
+
+Vikunja deletes your account along with all the projects and tasks you own. Anything you shared with others passes to them. Whether the server keeps anything longer, for example in backups, is up to whoever runs it. If the row says **Not allowed by this server**, or no email arrives, ask whoever runs your server to delete the account. Please don't delete the shared account of the public demo.
+
+### Removing an account only from your device
+
+To keep the account on the server but remove it from the app, tap **Sign out** at the bottom of the **Account** tab, or **Remove…** next to an account under **Accounts**. As a guest on a shared link, tap **Remove guest access**. The app then deletes that account's data from your device. You lose any changes that haven't been sent yet; the app warns you first.
+
+Uninstalling the app deletes its data from your device, but not your account on the server. On iPhone and iPad, the system can keep the secure storage after the app is deleted: sign-in tokens, shared links with their tokens and remembered passwords, access headers and client certificates. The app clears it the first time it starts after you reinstall it.
+
+## Report a bug
+
+Open [a new issue](https://github.com/go-vikunja/app/issues/new/choose) on GitHub and pick the bug or feature form. Questions are welcome in the [community forum](https://community.vikunja.io) and on [Matrix](https://matrix.to/#/#vikunja:matrix.org). If you don't have a GitHub account, write to [hello@vikunja.io](mailto:hello@vikunja.io).
+
+In the app, tap the version at the bottom of the **Account** tab to open **About the app**. **Support details** shows the versions and settings that help us track down a bug, and **Share** sends them without your tasks, names or passwords.
+
+Don't send passwords or tokens. We'll never ask for them.
+
+## Report a security problem
+
+See [Security](/security) for how to report it privately.
+
+## Privacy and source code
+
+The app has no server of its own, no ads and no analytics, and it only sends crash reports if you allow them. Whoever runs your server is responsible for the data on it. The [privacy policy for the mobile app](/privacy/mobile-app) has the details.
+
+The app is open source under the MIT License, and its code is on [GitHub](https://github.com/go-vikunja/app). The license doesn't cover the name Vikunja or its logo.
