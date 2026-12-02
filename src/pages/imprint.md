@@ -6,7 +6,7 @@ description: Discover our imprint page for essential legal information, publicat
 
 # Imprint
 
-*This imprint is valid for [vikunja.io](https://vikunja.io), [vikunja.cloud](https://vikunja.cloud/dashboard), and [console.vikunja.io](https://console.vikunja.io).*
+*This imprint is valid for [vikunja.io](https://vikunja.io), [vikunja.cloud](https://vikunja.cloud/dashboard), [console.vikunja.io](https://console.vikunja.io), and the Vikunja apps.*
 
 Konrad Langenberg Software<br/>
 Willy-Brandt-Allee 31A<br/>
