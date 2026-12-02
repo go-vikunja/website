@@ -6,7 +6,7 @@ import FAQSection from '../../components/FAQSection.astro'
 const faqs = [
     {
         question: 'Is Vikunja a Notion replacement?',
-        answer: 'Not really. Notion is a workspace with wikis, docs, and databases. Vikunja is a task manager. If your team uses Notion mainly for task tracking, Vikunja does that part better and faster. If you need the wiki and database features, you\'ll want to keep Notion or pair Vikunja with something like Outline or BookStack.',
+        answer: 'Not really. Notion is a workspace with wikis, docs, and databases. Vikunja is a task manager. If your team uses Notion mainly for task tracking, Vikunja is built for that part. If you need the wiki and database features, you\'ll want to keep Notion or pair Vikunja with something like Outline or BookStack.',
     },
     {
         question: 'Can I import from Notion?',
@@ -19,7 +19,7 @@ const faqs = [
 ]
 
 export const meta = {
-	title: 'Vikunja vs Notion: Fast Task Management You Can Self-Host',
+	title: 'Vikunja vs Notion: Task Management You Can Self-Host',
 	description: 'Notion alternative for teams that just need task management. List, Kanban, Gantt, and table views, free to self-host or hosted in the EU.',
 }
 ---
@@ -85,7 +85,7 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Single sign-on</td>
                             <td class="py-3 px-4">OpenID Connect and LDAP on free self-hosted instances</td>
-                            <td class="py-3 px-4">SAML SSO on Business and Enterprise</td>
+                            <td class="py-3 px-4">SAML SSO on Business and Enterprise, SCIM on Enterprise only</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Self-hostable</td>
@@ -100,7 +100,7 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Task views</td>
                             <td class="py-3 px-4">List, Kanban, Gantt, Table</td>
-                            <td class="py-3 px-4">Table, List, Board, Calendar, Timeline, Gallery</td>
+                            <td class="py-3 px-4">Table, List, Board, Calendar, Timeline, Gallery, Chart</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Reminders</td>
@@ -130,7 +130,7 @@ export const meta = {
                         <tr>
                             <td class="py-3 px-4 font-medium">Vendor lock-in</td>
                             <td class="py-3 px-4">None (open source, export anytime)</td>
-                            <td class="py-3 px-4">High</td>
+                            <td class="py-3 px-4">HTML, Markdown, and CSV export; no self-hosting</td>
                         </tr>
                     </tbody>
                 </table>
@@ -142,19 +142,23 @@ export const meta = {
             <p class="text-gray-700 dark:text-gray-300">
                 Self-hosted Vikunja is free. <a href="/pricing" class="underline">Vikunja Cloud</a>
                 starts at 4&nbsp;&euro;/month for personal use and 5&nbsp;&euro;/user/month for teams.
-                Notion has a free plan.
+                Notion's free plan limits block storage, caps uploads at 5&nbsp;MB per
+                file, and keeps 7 days of page history.
                 <a href="https://www.notion.com/pricing/us" target="_blank" rel="nofollow noreferrer noopener" class="underline">Notion Plus</a>
                 is $10 per seat per month billed yearly, or $12 billed monthly. Business is $20, or $24
-                monthly. Enterprise is quote-only.
+                monthly, and it's the first plan with Notion AI included; Plus only gets a trial.
+                Enterprise is quote-only.
             </p>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
                 But these are different tools solving different problems. If you need a full workspace
                 with docs, wikis, and databases, Notion's price covers a lot more surface area.
-                If you need a fast task manager you can self-host, Vikunja is the better fit
+                If you need a task manager you can self-host, Vikunja is the better fit
                 regardless of what it costs.
             </p>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
-                Notion prices from notion.com as of December 1, 2026.
+                Notion prices from notion.com as of December 2, 2026, before tax. Notion adds
+                <a href="https://www.notion.com/help/sales-tax" target="_blank" rel="nofollow noreferrer noopener" class="underline">sales tax or VAT</a>
+                based on your billing address.
                 See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
             </p>
         </section>
@@ -163,14 +167,14 @@ export const meta = {
             <h2 class="font-display text-3xl mb-4">When to pick which</h2>
             <div class="text-gray-700 dark:text-gray-300">
                 <p>
-                    <strong>Pick Vikunja</strong> if you need a task manager that's fast, self-hostable,
+                    <strong>Pick Vikunja</strong> if you need a task manager that's self-hostable
                     and respects your data. Especially if you're a team that's been using Notion
-                    for tasks but finds it slow, expensive, or overkill for what you actually do with it.
+                    for tasks but finds it expensive or overkill for what you actually do with it.
                 </p>
                 <p class="mt-4">
                     <strong>Pick Notion</strong> if you genuinely need the wiki, docs, and database features.
                     If your team lives in Notion for documentation and project context, adding task management
-                    on top makes sense even if it's slower.
+                    on top makes sense.
                 </p>
                 <p class="mt-4">
                     Some teams use both: Notion for docs and knowledge, Vikunja for the actual task tracking.
