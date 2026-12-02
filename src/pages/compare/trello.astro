@@ -7,7 +7,7 @@ import {vikunjaCloudSignupLink} from '../../helpers/vikunjaCloudLink'
 const faqs = [
     {
         question: 'Can I import my Trello boards?',
-        answer: 'Yes. Open [Import in Vikunja](/help/import-and-export/#import), choose Trello, and authorize access to your account. Your cards, lists, and labels come over automatically.',
+        answer: 'Yes. Open [Import in Vikunja](/help/import-and-export/#import), choose Trello, and authorize access to your account. Your cards, lists, labels, checklists, comments, and attachments come over automatically. On a self-hosted instance, an admin has to [enable the Trello importer](/docs/migration-from-third-party-services) first.',
     },
     {
         question: 'Does Vikunja have automations like Trello\'s Butler?',
@@ -21,7 +21,7 @@ const faqs = [
 
 export const meta = {
 	title: 'Vikunja vs Trello: Self-Hosted Kanban and Beyond',
-	description: 'Trello alternative with Kanban, Gantt, list, and table views. Self-host it or use our EU cloud. No Power-Up tax, no Atlassian lock-in.',
+	description: 'Trello alternative with Kanban, Gantt, list, and table views. Self-host it or use our EU cloud. No paid tier for extra views, no Atlassian lock-in.',
 }
 ---
 <Layout {...meta}>
@@ -72,7 +72,7 @@ export const meta = {
             <div class="max-w-3xl text-gray-700 dark:text-gray-300 space-y-4">
                 <p>
                     <strong>Multiple views.</strong> Trello's calendar, timeline, table, and dashboard views
-                    are <a href="https://trello.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">need Premium or Enterprise</a>. In Vikunja, you
+                    <a href="https://trello.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">need Premium or Enterprise</a>. In Vikunja, you
                     <a href="/help/views" class="underline">switch between list, Kanban, Gantt, and table</a>
                     whenever you want.
                 </p>
@@ -86,8 +86,9 @@ export const meta = {
                     Vikunja has no limits on projects.
                 </p>
                 <p>
-                    <strong>EU data residency.</strong> Trello doesn't support Atlassian's data residency feature.
-                    Your data is in the US, period. With Vikunja, self-host wherever you want, or use
+                    <strong>EU data residency.</strong> Trello isn't on the list of apps that support
+                    <a href="https://support.atlassian.com/security-and-access-policies/docs/understand-data-residency/" target="_blank" rel="nofollow noreferrer noopener" class="underline">Atlassian's data residency</a>,
+                    and <a href="https://support.atlassian.com/trello/docs/trello-and-gdpr-our-commitment-to-data-privacy/" target="_blank" rel="nofollow noreferrer noopener" class="underline">Trello stores your data on AWS in the US</a>, period. With Vikunja, self-host wherever you want, or use
                     our Cloud on EU infrastructure.
                 </p>
             </div>
@@ -143,7 +144,12 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">EU data residency</td>
                             <td class="py-3 px-4">Self-host anywhere, or Cloud (EU)</td>
-                            <td class="py-3 px-4">No (US only)</td>
+                            <td class="py-3 px-4"><a href="https://support.atlassian.com/trello/docs/trello-and-gdpr-our-commitment-to-data-privacy/" target="_blank" rel="nofollow noreferrer noopener" class="underline">No (US only)</a></td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">Single sign-on</td>
+                            <td class="py-3 px-4"><a href="/docs/openid" class="underline">OIDC</a> and <a href="/docs/ldap" class="underline">LDAP</a>, free</td>
+                            <td class="py-3 px-4">SAML via <a href="https://trello.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">Atlassian Guard</a>, from $4 per user per month (included in Enterprise)</td>
                         </tr>
                         <tr>
                             <td class="py-3 px-4 font-medium">Enterprise minimum</td>
@@ -165,11 +171,12 @@ export const meta = {
                 <a href="https://trello.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">Trello Standard</a>
                 is $5 per user per month billed yearly, or $6 billed monthly. Premium is $10, or $12.50
                 monthly. Enterprise needs at least 50 seats and a $10,000 minimum spend, and Trello lists
-                it at $17.50 per user per month for 50 seats, billed yearly.
+                it at $17.50 per user per month for 50 seats, billed yearly. Sales tax or VAT is added on top
+                <a href="https://support.atlassian.com/trello/docs/sales-tax-for-purchases-in-trello/" target="_blank" rel="nofollow noreferrer noopener" class="underline">based on your billing country</a>.
                 Vikunja has no seat minimum on any plan.
             </p>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
-                Trello prices from trello.com as of December 1, 2026.
+                Trello prices from trello.com as of December 2, 2026, excluding tax.
                 See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
             </p>
         </section>
@@ -181,11 +188,12 @@ export const meta = {
                     <a href="/install" class="underline">Set up Vikunja</a> (Docker, binary, or
                     <a href={vikunjaCloudSignupLink('compare-trello-switch')} class="underline">Cloud trial</a>)
                 </li>
-                <li>Open Settings in Vikunja, choose Import, and select Trello</li>
+                <li>Open Settings in Vikunja, choose Import, and select Trello (self-hosted admins
+                    <a href="/docs/migration-from-third-party-services" class="underline">enable the Trello importer</a> first)</li>
                 <li>Connect your Trello account and authorize Vikunja to import your boards</li>
             </ol>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
-                Your cards, lists, and labels come over. Try it for a week with real work.
+                Your cards, lists, labels, checklists, comments, and attachments come over. Try it for a week with real work.
             </p>
         </section>
 
