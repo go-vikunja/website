@@ -12,7 +12,7 @@ For the Konrad Langenberg Software compliance with data protection laws is not o
 
 ## Controller
 
-As operator of the websites [https://vikunja.io](https://vikunja.io), [https://try.vikunja.io](https://try.vikunja.io) and [https://community.vikunja.io](https://community.vikunja.io) the Konrad Langenberg Software, Willy-Brandt-Allee 31A, 23554 Lübeck, Germany (subsequently referred to as "we" and "us") is the controller pursuant to Art. 4 No. 7 of the General Data Protection Regulation (GDPR). You can contact us at [hello@vikunja.io](mailto:hello@vikunja.io) with any questions about this privacy policy.
+As operator of the websites [https://vikunja.io](https://vikunja.io), [https://try.vikunja.io](https://try.vikunja.io), [https://dl.vikunja.io](https://dl.vikunja.io) and [https://community.vikunja.io](https://community.vikunja.io), and as publisher of the Vikunja app for Android and iOS (see [Mobile app](#mobile-app)), the Konrad Langenberg Software, Willy-Brandt-Allee 31A, 23554 Lübeck, Germany (subsequently referred to as "we" and "us") is the controller pursuant to Art. 4 No. 7 of the General Data Protection Regulation (GDPR). You can contact us at [hello@vikunja.io](mailto:hello@vikunja.io) with any questions about this privacy policy.
 
 ## Data protection officer
 
@@ -177,6 +177,10 @@ Any data entered or generated within the demo environment, including data associ
 
 The processing of data entered into the demo environment is carried out for the purpose of providing and demonstrating the functionality of the product and enabling you to test its features. The legal basis for the processing of Data is Art. 6(1)(b) GDPR, insofar as the processing is necessary to provide the requested demo functionality.
 
+### Mobile app
+
+The Vikunja app for Android, iPhone and iPad has its own [privacy policy for the mobile app](/privacy/mobile-app), which extends this one.
+
 ### Registration on community.vikunja.io
 
 You have the option to register directly on our website to gain access to the Vikunja Community and its community forum. To register, you must provide your email address, a username and a password. Providing your name is optional.
@@ -315,6 +319,6 @@ You may object to the processing of your data based on our legitimate interest a
 
 ---
 
-Effective: 2026-09-30
+Effective: 2026-12-02
 
 Source: [Süddeutsche Datenschutzgesellschaft mbH](https://www.sddsg.de/)
