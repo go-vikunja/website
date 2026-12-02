@@ -19,7 +19,7 @@ const faqs = [
     },
     {
         question: 'What about mobile apps?',
-        answer: 'Vikunja works as a progressive web app on any device. Native apps are on the roadmap.',
+        answer: 'Vikunja works as a progressive web app on any device, and there\'s a [desktop app](/help/desktop) for Linux, macOS, and Windows. There are no native iOS or Android apps.',
     },
 ]
 
@@ -139,17 +139,17 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Personal projects (free tier)</td>
                             <td class="py-3 px-4">Unlimited</td>
-                            <td class="py-3 px-4"><a href="https://www.todoist.com/help/articles/usage-limits-in-todoist-e5rcSY" target="_blank" rel="nofollow noreferrer noopener" class="underline">5</a></td>
+                            <td class="py-3 px-4"><a href="https://www.todoist.com/help/account-and-billing/plans/usage-limits-in-todoist-e5rcSY" target="_blank" rel="nofollow noreferrer noopener" class="underline">5</a></td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Active tasks per project</td>
                             <td class="py-3 px-4">Unlimited</td>
-                            <td class="py-3 px-4"><a href="https://www.todoist.com/help/articles/usage-limits-in-todoist-e5rcSY" target="_blank" rel="nofollow noreferrer noopener" class="underline">300</a></td>
+                            <td class="py-3 px-4"><a href="https://www.todoist.com/help/account-and-billing/plans/usage-limits-in-todoist-e5rcSY" target="_blank" rel="nofollow noreferrer noopener" class="underline">300</a></td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Saved filters</td>
                             <td class="py-3 px-4">Unlimited</td>
-                            <td class="py-3 px-4"><a href="https://www.todoist.com/help/articles/usage-limits-in-todoist-e5rcSY" target="_blank" rel="nofollow noreferrer noopener" class="underline">3 on free, 150 on paid</a></td>
+                            <td class="py-3 px-4"><a href="https://www.todoist.com/help/account-and-billing/plans/usage-limits-in-todoist-e5rcSY" target="_blank" rel="nofollow noreferrer noopener" class="underline">3 on free, 150 on paid</a></td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">File attachments</td>
@@ -174,12 +174,17 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">EU data residency</td>
                             <td class="py-3 px-4">Self-host anywhere, or Cloud (EU)</td>
-                            <td class="py-3 px-4">No</td>
+                            <td class="py-3 px-4"><a href="https://trustcenter.todoist.net/faq" target="_blank" rel="nofollow noreferrer noopener" class="underline">No (AWS in the US only)</a></td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">Single sign-on</td>
+                            <td class="py-3 px-4"><a href="/docs/openid" class="underline">OpenID Connect</a> and <a href="/docs/ldap" class="underline">LDAP</a>, free</td>
+                            <td class="py-3 px-4"><a href="https://trustcenter.todoist.net/faq" target="_blank" rel="nofollow noreferrer noopener" class="underline">No, on any plan</a></td>
                         </tr>
                         <tr>
                             <td class="py-3 px-4 font-medium">Vendor lock-in</td>
                             <td class="py-3 px-4">None (open source, export anytime)</td>
-                            <td class="py-3 px-4"><a href="https://www.todoist.com/help/articles/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN" target="_blank" rel="nofollow noreferrer noopener" class="underline">Project CSV export</a></td>
+                            <td class="py-3 px-4"><a href="https://www.todoist.com/help/account-and-billing/security/import-or-export-a-project-as-a-csv-file-in-todoist-YC8YvN" target="_blank" rel="nofollow noreferrer noopener" class="underline">Project CSV export</a>, <a href="https://www.todoist.com/help/account-and-billing/security/download-or-restore-backups-in-todoist-ywaJeQbN" target="_blank" rel="nofollow noreferrer noopener" class="underline">backups on paid plans</a></td>
                         </tr>
                     </tbody>
                 </table>
@@ -196,10 +201,12 @@ export const meta = {
             <p class="text-gray-700 dark:text-gray-300 mt-4">
                 <a href="https://www.todoist.com/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">Todoist Pro</a>
                 is $5 a month billed yearly ($60), or $7 billed monthly. Business is $8 per user per month
-                billed yearly ($96), or $10 billed monthly. Both exclude local tax.
+                billed yearly ($96), or $10 billed monthly, plus local tax. In the EU, Pro is
+                60&nbsp;&euro; a year or 7&nbsp;&euro; a month with VAT included.
             </p>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
-                Todoist prices from todoist.com as of December 1, 2026.
+                Todoist prices from todoist.com as of December 2, 2026. Pro prices include VAT for EU and UK customers
+                and exclude tax in the US and Canada. Business prices exclude tax everywhere.
                 See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
             </p>
         </section>
