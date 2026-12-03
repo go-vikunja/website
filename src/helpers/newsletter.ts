@@ -1,10 +1,7 @@
-export const NEWSLETTER_LISTS = {
-	news: 'f0bc9ec2-56a4-48c8-baad-7a31b137484e',
-	security: '698f4bc4-465d-4e33-849a-38e0c7224477',
-} as const
+export const NEWSLETTER_LISTS = ['news', 'security'] as const
 
-export type NewsletterList = keyof typeof NEWSLETTER_LISTS
+export type NewsletterList = typeof NEWSLETTER_LISTS[number]
 
 export function isNewsletterList(value: unknown): value is NewsletterList {
-	return typeof value === 'string' && Object.hasOwn(NEWSLETTER_LISTS, value)
+	return typeof value === 'string' && (NEWSLETTER_LISTS as readonly string[]).includes(value)
 }

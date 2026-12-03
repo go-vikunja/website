@@ -81,6 +81,11 @@ export default defineConfig({
 	env: {
 		schema: {
 			TURNSTILE_SECRET: envField.string({context: 'server', access: 'secret'}),
+			LISTMONK_URL: envField.string({context: 'server', access: 'secret', default: 'https://newsletter.vikunja.io'}),
+			LISTMONK_API_USER: envField.string({context: 'server', access: 'secret'}),
+			LISTMONK_API_TOKEN: envField.string({context: 'server', access: 'secret'}),
+			LISTMONK_NEWS_LIST_ID: envField.number({context: 'server', access: 'secret', int: true}),
+			LISTMONK_SECURITY_LIST_ID: envField.number({context: 'server', access: 'secret', int: true}),
 		},
 	},
 })
