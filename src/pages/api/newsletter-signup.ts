@@ -1,8 +1,14 @@
 import type {APIContext} from 'astro'
-import {TURNSTILE_SECRET} from 'astro:env/server'
-import {isNewsletterList, NEWSLETTER_LISTS} from '../../helpers/newsletter'
+import {LISTMONK_NEWS_LIST_ID, LISTMONK_SECURITY_LIST_ID, TURNSTILE_SECRET} from 'astro:env/server'
+import {ListmonkError, subscribe} from '../../helpers/listmonk'
+import {isNewsletterList, type NewsletterList} from '../../helpers/newsletter'
 
 export const prerender = false
+
+const LIST_IDS: Record<NewsletterList, number> = {
+	news: LISTMONK_NEWS_LIST_ID,
+	security: LISTMONK_SECURITY_LIST_ID,
+}
 
 export async function POST({request}: APIContext) {
 	const body = await request.formData()
@@ -37,18 +43,20 @@ export async function POST({request}: APIContext) {
 		return new Response(JSON.stringify({message: 'The provided captcha was not valid!'}), {status: 400})
 	}
 
-	const subscribeData = new FormData()
-	// @ts-ignore
-	subscribeData.append('email', body.get('email'))
-	for (const list of lists) {
-		subscribeData.append('l', NEWSLETTER_LISTS[list])
+	const email = body.get('email')
+	if (typeof email !== 'string' || email === '') {
+		return new Response(JSON.stringify({message: 'Please enter your email address!'}), {status: 400})
 	}
 
-	const subscription = await fetch('https://newsletter.vikunja.io/subscription/form', {
-		body: subscribeData,
-		method: 'POST',
-	})
-	await subscription.text()
+	try {
+		await subscribe(email, lists.map(list => LIST_IDS[list]))
+	} catch (e) {
+		if (e instanceof ListmonkError && e.status === 400) {
+			return new Response(JSON.stringify({message: 'The provided email address is not valid!'}), {status: 400})
+		}
+		console.error('Newsletter sign up failed:', e)
+		return new Response(JSON.stringify({message: 'Could not subscribe you right now.'}), {status: 502})
+	}
 
 	return new Response(JSON.stringify({
 			message: 'success',
