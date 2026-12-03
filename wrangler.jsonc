@@ -3,5 +3,10 @@
 	"compatibility_date": "2026-04-15",
 	// The workerd-based dev server (adapter v13+) needs Node built-ins like
 	// tty for the remark/unified pipeline in the search index endpoint.
-	"compatibility_flags": ["nodejs_compat"]
+	"compatibility_flags": ["nodejs_compat"],
+	"vars": {
+		"LISTMONK_API_USER": "vikunja-website-newsletter-subscribe",
+		"LISTMONK_NEWS_LIST_ID": "3",
+		"LISTMONK_SECURITY_LIST_ID": "6"
+	}
 }
