@@ -1,6 +1,6 @@
 import type {APIRoute} from 'astro'
 import {entryToMarkdown} from '../helpers/entry-markdown'
-import {getLlmsSections, mdUrl} from '../helpers/llms'
+import {getLlmsSections} from '../helpers/llms'
 
 export const GET: APIRoute = async ({site}) => {
 	const sections = await getLlmsSections()
@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({site}) => {
 	for (const section of sections) {
 		parts.push(`# ${section.title}\n`)
 		for (const entry of section.entries) {
-			parts.push(`<!-- Source: ${mdUrl(entry, site!)} -->\n\n${await entryToMarkdown(entry, site!)}`)
+			parts.push(await entryToMarkdown(entry, site!))
 		}
 	}
 

@@ -10,4 +10,4 @@ export async function getStaticPaths() {
 	}))
 }
 
-export const GET: APIRoute = async ({props, site}) => markdownResponse(await entryToMarkdown(props.entry, site!))
+export const GET: APIRoute = async ({props, site}) => markdownResponse(await entryToMarkdown(props.entry, site!), site!)

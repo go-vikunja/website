@@ -26,7 +26,7 @@ export async function getLlmsSections(): Promise<LlmsSection[]> {
 	]
 }
 
-export function mdUrl(entry: DocEntry, site: URL): string {
+function mdUrl(entry: DocEntry, site: URL): string {
 	return new URL(`/${entry.collection}/${entry.id}.md`, site).toString()
 }
 
