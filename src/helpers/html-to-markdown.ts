@@ -6,7 +6,7 @@ function absolutize(href: string, site: URL): string {
 		return href
 	}
 	const url = new URL(href, site)
-	if (/^\/(docs|help)\/[^/.]+\/?$/.test(url.pathname)) {
+	if (/^\/(docs|help)(\/[^/.]+)?\/?$/.test(url.pathname)) {
 		url.pathname = url.pathname.replace(/\/$/, '') + '.md'
 	}
 	return url.toString()
@@ -42,9 +42,18 @@ export function createTurndown(site: URL): TurndownService {
 				return ''
 			}
 			if (el.closest('h1, h2, h3, h4, h5, h6')) {
-				return content
+				// ConfigOption's "#" self-link
+				return el.textContent?.trim() === '#' ? '' : content
 			}
 			return `[${content}](${absolutize(el.getAttribute('href')!, site)})`
+		},
+	})
+
+	turndown.addRule('heading', {
+		filter: ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+		replacement(content, node) {
+			const level = Number(node.nodeName.charAt(1))
+			return `\n\n${'#'.repeat(level)} ${content.replace(/\s+/g, ' ').trim()}\n\n`
 		},
 	})
 
