@@ -12,9 +12,12 @@ export async function entryToMarkdown(entry: DocEntry, site: URL): Promise<strin
 	container ??= loadRenderers([getMdxRenderer()]).then(renderers => AstroContainer.create({renderers}))
 	const {Content} = await render(entry)
 	const html = await (await container).renderToString(Content)
-	const body = createTurndown(site).turndown(html)
+	return htmlToMarkdownPage(entry.data, html, site)
+}
 
-	return `# ${entry.data.title}\n\n> ${oneLine(entry.data.description)}\n\n${body}\n`
+export function htmlToMarkdownPage(meta: {title: string, description: string}, html: string, site: URL): string {
+	const body = createTurndown(site).turndown(html)
+	return `# ${meta.title}\n\n> ${oneLine(meta.description)}\n\n${body}\n`
 }
 
 export function oneLine(text: string): string {
