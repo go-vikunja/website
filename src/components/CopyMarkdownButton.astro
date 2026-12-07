@@ -1,31 +1,103 @@
 ---
+const markdownUrl = Astro.url.pathname.replace(/\/$/, '') + '.md'
+const itemClass = 'flex w-full items-center whitespace-nowrap gap-2 px-3 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700 focus:outline-none cursor-pointer'
 ---
-<button
-	id="copy-markdown-btn"
-	type="button"
-	class="inline-flex items-center gap-1.5 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-1.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer"
-	title="Copy page content as Markdown"
->
-	<svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-		<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-		<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-	</svg>
-	<span id="copy-markdown-label">Copy as Markdown</span>
-</button>
+<div id="markdown-menu" class="relative inline-block" data-markdown-url={markdownUrl}>
+	<div class="inline-flex rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 divide-x divide-gray-300 dark:divide-gray-600">
+		<button
+			type="button"
+			data-copy-markdown
+			class="inline-flex items-center gap-1.5 rounded-l-md px-3 py-1.5 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer"
+			title="Copy page content as Markdown"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+				<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+			</svg>
+			<span id="copy-markdown-label">Copy as Markdown</span>
+		</button>
+		<button
+			type="button"
+			id="markdown-menu-toggle"
+			class="inline-flex items-center rounded-r-md px-2 py-1.5 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer"
+			aria-label="More Markdown options"
+			aria-haspopup="menu"
+			aria-expanded="false"
+			aria-controls="markdown-menu-list"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="m6 9 6 6 6-6"></path>
+			</svg>
+		</button>
+	</div>
+	<div
+		id="markdown-menu-list"
+		role="menu"
+		hidden
+		class="absolute left-0 z-10 mt-1 min-w-full overflow-hidden rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-md"
+	>
+		<button type="button" role="menuitem" data-copy-markdown class={itemClass}>
+			Copy as Markdown
+		</button>
+		<a
+			role="menuitem"
+			href={markdownUrl}
+			target="_blank"
+			data-astro-prefetch="false"
+			class={itemClass}
+		>
+			View as Markdown
+		</a>
+	</div>
+</div>
 
 <script>
-	const btn = document.getElementById('copy-markdown-btn')!
+	const root = document.getElementById('markdown-menu')!
 	const label = document.getElementById('copy-markdown-label')!
+	const toggle = document.getElementById('markdown-menu-toggle')!
+	const list = document.getElementById('markdown-menu-list')!
 
-	btn.addEventListener('click', async () => {
-		const res = await fetch(location.pathname.replace(/\/$/, '') + '.md')
+	function setOpen(open: boolean) {
+		list.hidden = !open
+		toggle.setAttribute('aria-expanded', String(open))
+	}
+
+	toggle.addEventListener('click', () => {
+		setOpen(list.hidden)
+		if (!list.hidden) {
+			list.querySelector<HTMLElement>('[role="menuitem"]')?.focus()
+		}
+	})
+
+	document.addEventListener('click', (e) => {
+		if (!root.contains(e.target as Node)) setOpen(false)
+	})
+
+	root.addEventListener('keydown', (e) => {
+		if (list.hidden) return
+		const items = [...list.querySelectorAll<HTMLElement>('[role="menuitem"]')]
+		const index = items.indexOf(document.activeElement as HTMLElement)
+		if (e.key === 'Escape') {
+			setOpen(false)
+			toggle.focus()
+		} else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+			e.preventDefault()
+			const step = e.key === 'ArrowDown' ? 1 : -1
+			items[(index + step + items.length) % items.length].focus()
+		}
+	})
+
+	list.addEventListener('click', (e) => {
+		if ((e.target as HTMLElement).closest('[role="menuitem"]')) setOpen(false)
+	})
+
+	async function copyMarkdown() {
+		const res = await fetch(root.dataset.markdownUrl!)
 		if (!res.ok) return
 		const markdown = await res.text()
 
 		try {
 			await navigator.clipboard.writeText(markdown)
-			label.textContent = 'Copied!'
-			setTimeout(() => { label.textContent = 'Copy as Markdown' }, 2000)
 		} catch {
 			// Fallback for non-secure contexts
 			const textarea = document.createElement('textarea')
@@ -36,8 +108,10 @@
 			textarea.select()
 			document.execCommand('copy')
 			document.body.removeChild(textarea)
-			label.textContent = 'Copied!'
-			setTimeout(() => { label.textContent = 'Copy as Markdown' }, 2000)
 		}
-	})
+		label.textContent = 'Copied!'
+		setTimeout(() => { label.textContent = 'Copy as Markdown' }, 2000)
+	}
+
+	root.querySelectorAll('[data-copy-markdown]').forEach(btn => btn.addEventListener('click', copyMarkdown))
 </script>
