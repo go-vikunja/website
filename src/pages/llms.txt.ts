@@ -31,8 +31,6 @@ ${sections.map(s => `## ${s.title}\n\n${s.entries.map(e => llmsLink(e, site!)).j
 
 ## Compare Vikunja with other tools
 
-Vikunja wrote these pages.
-
 ${comparisons.map(([slug, name]) => `- [Vikunja vs ${name}](${url(`/compare/${slug}`)})`).join('\n')}
 
 ## Optional
