@@ -58,7 +58,7 @@ The two high ones:
 
 ### Making the server fall over
 
-- Image decoding had no memory or concurrency bound. A few tiny images could cost gigabytes. ([CVE-2026-123501](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-9hxw-pxcq-4q8q), [advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-7f23-p76f-cx74), thanks to [@manus-use](https://github.com/manus-use)!)
+- Image decoding had no memory or concurrency bound. A few tiny images could cost gigabytes. ([CVE-2026-123501](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-9hxw-pxcq-4q8q), [CVE-2026-149490](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-7f23-p76f-cx74), thanks to [@manus-use](https://github.com/manus-use)!)
 - Avatars were cached once per requested size, forever. ([CVE-2026-123523](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-3x3m-2j93-w46j), thanks to [@NotAFlightRisk](https://github.com/NotAFlightRisk)!)
 - Imports had no item limit and migrations downloaded attachments without a size limit. New `migration.maxitems` setting. ([CVE-2026-123519](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-g2xc-jv9q-46wq), [CVE-2026-123525](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-wqjr-22r7-5437), [CVE-2026-123516](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-mqq8-869v-48q8), thanks to [@manus-use](https://github.com/manus-use)!)
 - One CalDAV task with thousands of relations created a placeholder task for each. ([CVE-2026-123511](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-c934-xjq2-mrg3))
