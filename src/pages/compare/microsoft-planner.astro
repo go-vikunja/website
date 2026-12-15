@@ -1,0 +1,243 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import CloudOrSelfHosted from '../../components/partials/CloudOrSelfHosted.astro'
+import FAQSection from '../../components/FAQSection.astro'
+import {vikunjaCloudSignupLink} from '../../helpers/vikunjaCloudLink'
+
+const faqs = [
+    {
+        question: 'Can I import my Planner plans?',
+        answer: 'Yes, through CSV. In Planner, open the menu next to the plan name and choose Export plan to Excel. Save the file as CSV and upload it to the [Vikunja CSV importer](/help/import-and-export/#importing-from-csv). Map the task name to Title, then pick which dates, labels, and other columns to bring along. Assignees, comments, and attachments don\'t come over.',
+    },
+    {
+        question: 'Does Vikunja work with Teams and Outlook?',
+        answer: 'Not directly. There\'s no Teams app and no Outlook add-in. Vikunja has [webhooks](/help/webhooks) and a REST API, so you can post updates to a Teams channel through n8n or Power Automate. Tasks with dates sync to any [CalDAV](/help/caldav) client.',
+    },
+    {
+        question: 'Can people log in with their Microsoft accounts?',
+        answer: 'Yes. Vikunja supports [OpenID Connect](/docs/openid), so you can connect it to [Microsoft Entra ID](/docs/openid-example-configurations#azure-entra-id) or to whatever identity provider replaces it. [LDAP](/docs/ldap) works too. Both are free on self-hosted instances.',
+    },
+    {
+        question: 'Is Vikunja a replacement for Project Online?',
+        answer: 'No. Project Online did portfolios, resource management, and timesheets. Vikunja doesn\'t. If your team only used Project Online for task lists and a Gantt chart, Vikunja covers that.',
+    },
+    {
+        question: 'What about mobile apps?',
+        answer: 'Vikunja works in the browser on any phone or tablet. A [native app](/help/mobile) is in progress but not released yet. Planner has iOS and Android apps.',
+    },
+]
+
+export const meta = {
+	title: 'Vikunja vs Microsoft Planner: Task Planning Outside Microsoft 365',
+	description: 'Microsoft Planner alternative you can self-host. Gantt charts and task dependencies without an add-on license, link sharing for people outside your tenant, and no Microsoft 365 subscription required.',
+}
+---
+<Layout {...meta}>
+    <Fragment slot="head">
+        <script type="application/ld+json" set:html={JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": "Vikunja vs Microsoft Planner",
+            "description": "Side-by-side comparison of Vikunja and Microsoft Planner for task and project management.",
+        })}></script>
+    </Fragment>
+    <main class="max-w-(--breakpoint-xl) mx-auto px-4 md:px-0" id="main-content">
+        <div class="pt-32 pb-8 px-4 text-center">
+            <h1 class="text-4xl font-display">
+                Vikunja vs Microsoft Planner
+            </h1>
+            <p class="mt-4 text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto text-balance">
+                Task planning that doesn't depend on a Microsoft 365 subscription.
+            </p>
+        </div>
+
+        <section class="max-w-3xl mx-auto mt-16 text-lg text-gray-700 dark:text-gray-300">
+            <p>
+                If your company runs on Microsoft 365, you already have Planner. It's in Teams,
+                your tasks show up in Outlook and To Do, and nobody had to approve a new tool.
+                Vikunja won't beat that on price, because you're already paying for it.
+            </p>
+            <p class="mt-4">
+                It's worth a look if you're moving off Microsoft 365, if your team needs a Gantt chart,
+                or if the people you plan with aren't in your tenant.
+            </p>
+        </section>
+
+        <section class="max-w-4xl mx-auto mt-20">
+            <h2 class="font-display text-3xl mb-6">Where Planner gets in the way</h2>
+            <div class="max-w-3xl text-gray-700 dark:text-gray-300 space-y-4">
+                <p>
+                    <strong>You're leaving Microsoft 365.</strong> Planner has no self-hosted version.
+                    Your plans live in the Microsoft cloud and nowhere else, so they leave with the subscription.
+                    <a href="https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/I/Presse/PI/2025/cds/251204_cds_open-source" target="_blank" rel="nofollow noreferrer noopener" class="underline">Schleswig-Holstein</a>
+                    has already moved most of its state administration to open-source software. In June 2025,
+                    Microsoft France's legal director told the French Senate under oath that he
+                    <a href="https://www.theregister.com/2025/07/25/microsoft_admits_it_cannot_guarantee/" target="_blank" rel="nofollow noreferrer noopener" class="underline">couldn't guarantee</a>
+                    that customer data would never be handed to US authorities. Vikunja runs on your own server,
+                    next to whatever else you replace Microsoft 365 with. Or use our Cloud on EU infrastructure.
+                </p>
+                <p>
+                    <strong>You need a Gantt chart.</strong> Planner in Microsoft 365 has Grid, Board, Schedule,
+                    and Charts views. The Timeline (Gantt) view, creating task dependencies, and sprints all need
+                    <a href="https://www.microsoft.com/en-us/microsoft-365/planner/microsoft-planner-plans-and-pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">Planner Plan 1</a>,
+                    at $10 per user per month on top of Microsoft 365. Vikunja's
+                    <a href="/help/views#gantt-view" class="underline">Gantt view</a> shows
+                    <a href="/help/task-relations" class="underline">task relations</a> as dependency arrows,
+                    groups subtasks under their parents, and is free when you self-host.
+                </p>
+                <p>
+                    <strong>You work with people outside your organization.</strong> To bring a client or
+                    freelancer into a plan, a group owner adds them to the Microsoft 365 group behind it, which
+                    gives them a guest account in your tenant. That only works if your admin has
+                    <a href="https://support.microsoft.com/en-gb/office/guest-access-in-microsoft-planner-cc5d7f96-dced-4da4-ab62-08c72d9759c6" target="_blank" rel="nofollow noreferrer noopener" class="underline">turned on guest access for Microsoft 365 Groups</a>,
+                    and guests don't get email notifications when you assign them a task. In Vikunja, you create a
+                    <a href="/help/sharing-and-teams#link-shares" class="underline">link share</a>
+                    with read, write, or admin access. The person opens it without making an account.
+                </p>
+            </div>
+        </section>
+
+        <section class="max-w-4xl mx-auto mt-20">
+            <h2 class="font-display text-3xl mb-8">Side by side</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-gray-200 dark:border-gray-700">
+                            <th class="py-3 px-4 font-display text-lg"></th>
+                            <th class="py-3 px-4 font-display text-lg">Vikunja</th>
+                            <th class="py-3 px-4 font-display text-lg">Microsoft Planner</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-700 dark:text-gray-300">
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">Self-hostable</td>
+                            <td class="py-3 px-4">Yes</td>
+                            <td class="py-3 px-4">No</td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">Open source</td>
+                            <td class="py-3 px-4">AGPLv3</td>
+                            <td class="py-3 px-4">No</td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">Views</td>
+                            <td class="py-3 px-4">List, Kanban, Gantt, Table</td>
+                            <td class="py-3 px-4"><a href="https://www.microsoft.com/en-us/microsoft-365/planner/microsoft-planner-plans-and-pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">Grid, Board, Schedule, Charts (Timeline, Calendar, People, and Goals need Plan 1)</a></td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">Gantt chart</td>
+                            <td class="py-3 px-4">Yes, with dependency arrows</td>
+                            <td class="py-3 px-4"><a href="https://www.microsoft.com/en-us/microsoft-365/planner/microsoft-planner-plans-and-pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">Plan 1 ($10 per user per month)</a></td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">Task dependencies</td>
+                            <td class="py-3 px-4">Yes, plus subtasks and other <a href="/help/task-relations" class="underline">relations</a></td>
+                            <td class="py-3 px-4"><a href="https://www.microsoft.com/en-us/microsoft-365/planner/microsoft-planner-plans-and-pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">View only; creating them needs Plan 1</a></td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">Tasks per plan/project</td>
+                            <td class="py-3 px-4">No limit</td>
+                            <td class="py-3 px-4"><a href="https://learn.microsoft.com/en-us/planner/planner-limits" target="_blank" rel="nofollow noreferrer noopener" class="underline">9,000, of which 3,000 can be open</a></td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">Checklist items per task</td>
+                            <td class="py-3 px-4">No limit</td>
+                            <td class="py-3 px-4"><a href="https://learn.microsoft.com/en-us/planner/planner-limits" target="_blank" rel="nofollow noreferrer noopener" class="underline">20</a></td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">People outside your organization</td>
+                            <td class="py-3 px-4">Link shares, no account needed</td>
+                            <td class="py-3 px-4"><a href="https://support.microsoft.com/en-gb/office/guest-access-in-microsoft-planner-cc5d7f96-dced-4da4-ab62-08c72d9759c6" target="_blank" rel="nofollow noreferrer noopener" class="underline">Guest accounts in your tenant, if your admin allows them</a></td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">Single sign-on</td>
+                            <td class="py-3 px-4"><a href="/docs/openid" class="underline">OIDC</a> (including Entra ID) and <a href="/docs/ldap" class="underline">LDAP</a>, free</td>
+                            <td class="py-3 px-4">Microsoft Entra ID</td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">CalDAV</td>
+                            <td class="py-3 px-4">Yes</td>
+                            <td class="py-3 px-4">No</td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">Teams and Outlook</td>
+                            <td class="py-3 px-4">Through webhooks only</td>
+                            <td class="py-3 px-4">Built in</td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">Mobile</td>
+                            <td class="py-3 px-4">Browser; <a href="/help/mobile" class="underline">native app</a> not released yet</td>
+                            <td class="py-3 px-4">iOS and Android apps</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-medium">Data location</td>
+                            <td class="py-3 px-4">Self-host anywhere, or Cloud (EU)</td>
+                            <td class="py-3 px-4">Microsoft cloud only</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="max-w-3xl mx-auto mt-20">
+            <h2 class="font-display text-3xl mb-6">Pricing</h2>
+            <p class="text-gray-700 dark:text-gray-300">
+                Self-hosted Vikunja is free. <a href="/pricing" class="underline">Vikunja Cloud</a>
+                starts at 4&nbsp;&euro;/month for personal use and 5&nbsp;&euro;/user/month for teams.
+            </p>
+            <p class="text-gray-700 dark:text-gray-300 mt-4">
+                Basic Planner comes with Microsoft 365 business and enterprise plans.
+                <a href="https://www.microsoft.com/en-us/microsoft-365/planner/microsoft-planner-plans-and-pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">Planner Plan 1</a>
+                is $10 per user per month on a yearly subscription. It adds the Timeline (Gantt), People, and Goals views,
+                task dependencies, and sprints. Planner and Project Plan 3 is $30 per user per month and adds
+                baselines, critical path, portfolios, and the Project desktop app. The Planner Agent needs
+                a separate Microsoft 365 Copilot license.
+            </p>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
+                Planner prices from microsoft.com (US) as of December 15, 2026, before tax.
+                See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
+            </p>
+        </section>
+
+        <section class="max-w-3xl mx-auto mt-20">
+            <h2 class="font-display text-3xl mb-4">When to pick which</h2>
+            <div class="text-gray-700 dark:text-gray-300">
+                <p>
+                    <strong>Stay with Planner</strong> if you're staying on Microsoft 365, Grid and Board
+                    views are enough, and everyone you work with is in your tenant. The Teams and Outlook
+                    integration is hard to replace, and you've already paid for it.
+                </p>
+                <p class="mt-4">
+                    <strong>Pick Vikunja</strong> if you're moving off Microsoft 365, if you want Gantt
+                    charts and dependencies without buying Plan 1 for everyone, or if you plan work with
+                    clients and partners who shouldn't need an account in your tenant.
+                </p>
+            </div>
+        </section>
+
+        <section class="max-w-3xl mx-auto mt-20">
+            <h2 class="font-display text-3xl mb-6">How to switch</h2>
+            <ol class="list-decimal list-inside space-y-3 text-gray-700 dark:text-gray-300">
+                <li>
+                    <a href="/install" class="underline">Set up Vikunja</a> (Docker, binary, or
+                    <a href={vikunjaCloudSignupLink('compare-microsoft-planner-switch')} class="underline">Cloud trial</a>)
+                </li>
+                <li>In Planner, open the menu next to the plan name and choose Export plan to Excel</li>
+                <li>Open the file in Excel and save it as CSV</li>
+                <li>In Vikunja, go to Settings, then Import, and choose
+                    <a href="/help/import-and-export/#importing-from-csv" class="underline">CSV</a>.
+                    Map Task Name to Title, then pick the other columns you want</li>
+            </ol>
+            <p class="text-gray-700 dark:text-gray-300 mt-4">
+                Run one plan through it first and work in Vikunja for a week before moving the rest.
+            </p>
+        </section>
+
+        <FAQSection faqs={faqs} />
+
+        <div class="pb-20 flex items-center justify-center flex-col text-center">
+            <h2 class="font-display text-3xl mb-8">Try it out</h2>
+            <CloudOrSelfHosted />
+        </div>
+    </main>
+</Layout>
