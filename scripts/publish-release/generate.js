@@ -3,6 +3,8 @@ import {writeFileSync, readFileSync, unlinkSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join, dirname} from 'node:path'
 
+import {prepareForMail} from './mail-html.js'
+
 const SECTION_SHORT = '=== SHORT (Mastodon, Bluesky, GitHub Release, Discourse, Matrix) ==='
 const SECTION_LINKEDIN = '=== LINKEDIN ==='
 
@@ -138,8 +140,7 @@ export async function fetchPostContent(blogUrl) {
 	// Remove the h1 — Listmonk adds it from the campaign subject
 	content = content.replace(/<h1[^>]*>[\s\S]*?<\/h1>\s*/i, '')
 
-	// Rewrite relative URLs to absolute
-	return content.replace(/(href|src)="\/([^"]+)"/g, '$1="https://vikunja.io/$2"')
+	return prepareForMail(content)
 }
 
 function buildNewsletter(postContent, blogUrl) {
