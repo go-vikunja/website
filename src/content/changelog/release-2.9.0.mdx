@@ -1,0 +1,243 @@
+---
+title: 'Vikunja 2.9.0 and 2.9.1: Twenty-six security fixes, bulk editing, and a new task sidebar'
+date: 2026-12-18T12:00:00.000Z
+slug: /vikunja-2.9.0-was-released
+isRelease: true
+description: >-
+  Vikunja 2.9.0 fixes twenty-six security issues, adds bulk editing in list and
+  table views, a redesigned task detail sidebar, subproject tasks in views, a
+  simpler filter editor and a rewritten CalDAV server.
+---
+import Screenshot from '../../components/Screenshot.astro'
+
+Six weeks after 2.8.0, here's 2.9.0. This release contains a whopping 798 commits, including 163 features, 309 fixes, and 53 dependency updates. It also fixes twenty-six security issues, so please update as soon as you can (again!). I'm getting tired saying this (and the flood of AI-detected security issues) but it is what it is. I expect this to slow down over the next year. At some point all security issues should have been found.
+
+We had to push 2.9.1 out right after to fix a bug in the release pipeline. The 2.9.1 release contains no other bug fixes.
+
+The security list is long again, so let's start there. The fun stuff comes right after.
+
+## Security
+
+26 advisories in total: 1 high, 15 medium and 10 low. All are fixed in this release.
+
+Eleven of them came out of my own automated security review of the codebase. The rest were reported by external researchers. If you find something, please [report it privately](/security) so we can coordinate a fix.
+
+GitHub is still overwhelmed by the flood of CVE requests so we still don't have a CVE for any of the issues. This post will be updated as they roll in.
+
+### Any logged-in user could get into other projects' link shares
+
+Any logged-in user could read the secret link of every link share on the instance, just by counting up share IDs along with passing a link share. With that link they'd get into the shared project with whatever permission the share has: read, write or admin. This is the most severe issue in this release.
+
+Updating closes the hole, but links that were already read keep working. If you use link shares on an instance with users you don't fully trust, delete and recreate them after updating.
+
+For more details, see the [security advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-26vm-48qc-jqc9). Thanks to [@manus-pi](https://github.com/manus-pi) for reporting this!
+
+### Login and account takeover
+
+- On MySQL and MariaDB, an OpenID login whose user ID differed from an existing user's only in letter case or accents was logged in as that user. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-f7g8-p3px-65j7), thanks to [@agent-museng](https://github.com/agent-museng)!)
+- A pending email change could still be confirmed after the password was changed or reset, so someone who once had access could move the account to their own email address. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-j4f7-8hrp-vfw9))
+- A password reset link stayed valid after the account's email and password were changed. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-2xp4-r5qr-v2xr))
+- With LDAP enabled, turning off local login did not stop local accounts from logging in with their password. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-f952-q9ph-3v33), thanks to [@11x-x11](https://github.com/11x-x11)!)
+- A locked account still revealed whether a guessed password was correct, which defeated the lockout introduced in 2.8.0. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-63j8-67wc-xqf7), thanks to [@piengineering41](https://github.com/piengineering41)!)
+- A 2FA setup that was started but never finished did not expire and its secret could be read again later. Starting the setup several times in parallel could leave an account that skipped 2FA on login. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-85x7-3m6p-pfjj))
+
+### Access that outlived its permission
+
+- Through a link share, deleting or archiving the shared project also deleted or archived its sub-projects, which the share had no access to. Link shares were never supposed to archive or delete a project and now they're unable to. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-pm77-7mr2-vv6v))
+- Webhooks created by a bot kept delivering after an admin disabled the bot's owner. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-j5pr-7h9f-56wc))
+- After a project was moved so that a collaborator lost access, their webhook could still receive data about sub-projects that were deleted for good. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-33xv-h2mm-cm74), thanks to [@Ravin06](https://github.com/Ravin06)!)
+- A bot owner could re-enable a bot that an instance admin had disabled. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-wr8w-w435-g9c6))
+- An API token limited to tasks could still read comments and reactions by changing the capitalization of a request parameter. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-mxxh-xvmr-hqc2), thanks to [@nashcontrol](https://github.com/nashcontrol) and [@kats1123](https://github.com/kats1123)!)
+- The user search inside a project could reveal the email addresses of members who had turned off being found by email. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-mp8p-39j2-5c9g), thanks to [@kats1123](https://github.com/kats1123) and [@kanjut537991-crypto](https://github.com/kanjut537991-crypto)!)
+
+### In the browser and on the desktop
+
+- An HTML file uploaded as an attachment and embedded as an image in a description could run as a page of your Vikunja instance when someone opened it in a new tab, with their session. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-5g44-7qhh-6xrv), thanks to [@nashcontrol](https://github.com/nashcontrol)!)
+- With the frontend Sentry integration enabled, the secret part of a link share URL was sent to Sentry. We have deleted all traces of this in our Sentry and emailed all users on Vikunja Cloud who were affected by this and rotated their link shares. If you have enabled Sentry on your instance, we highly reccomend you to do the same. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-xppc-vj83-gw6j), thanks to [@squ11z1](https://github.com/squ11z1)!)
+- A crafted link in a task description could let the page it opens redirect the Vikunja tab you came from. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-fjxg-xqf6-2pj5), thanks to [@mf3493297-png](https://github.com/mf3493297-png)!)
+- The web app could store API responses in the browser and keep them readable after logout. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-9m6q-fv74-c63p), thanks to [@squ11z1](https://github.com/squ11z1)!)
+- The Linux deb and rpm packages of Vikunja Desktop 2.8.0 installed their files writable by every local user, so another account on the same machine could replace the app with its own code. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-xp93-rv7p-mwvc), thanks to [@kta1kri](https://github.com/kta1kri)!)
+
+### More ways to make the server fall over
+
+- A CSV import consisting of one very long line of separators could use up all memory and kill the server. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-f3hf-82j5-4h2p))
+- Trello and Todoist imports kept every attachment in memory until the import was done. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-jjjh-9f83-6vfm), thanks to [@NixAudits](https://github.com/NixAudits)!)
+- A project import could create far more Kanban buckets than the limit of 100, which made loading that board very expensive. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-4p3v-x44m-6v87))
+- There was no limit on CalDAV tokens per user, and every CalDAV request got slower with each token. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-hq44-p99p-cg6j))
+- Display names had no length limit. A huge one made every request for that user's initials avatar use over 100 MB of memory. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-jcrq-6x7j-mhmf), thanks to [@Anugna81](https://github.com/Anugna81) and [@VenuMadhavReddy17](https://github.com/VenuMadhavReddy17)!)
+- Deeply nested Markdown lists sent to the API took many seconds of CPU to parse, before Vikunja even checked permissions. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-4j2j-pp9g-3m7v), thanks to [@nashcontrol](https://github.com/nashcontrol)!)
+- Previewing a very tall, narrow image could use hundreds of megabytes of memory. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-cwx3-9ff8-j5gw))
+- A `files.maxsize` below 1 MB was silently replaced with the 20 MB default, so users could upload far more than configured. ([advisory](https://github.com/go-vikunja/vikunja/security/advisories/GHSA-wr8m-hwpx-fw6w), thanks to [@werebear73](https://github.com/werebear73)!)
+
+## Things to check when upgrading
+
+Nothing in this release should break your setup, but a few of the fixes change behavior you might rely on:
+
+- If you have LDAP enabled and local login disabled, password logins for local accounts are now really blocked. Accounts that only exist locally can't log in anymore.
+- A `files.maxsize` below 1 MB is now enforced as configured, instead of 20 MB.
+- New link shares with a password need one with at least 8 characters. Existing shares keep working. ([#4772](https://github.com/go-vikunja/vikunja/pull/4772))
+- Webhooks now have an owner (can be separate from the user who created it) and only deliver while that owner has access to the project. Webhooks that got disabled show up in the webhook settings with a button to enable them again. ([#4667](https://github.com/go-vikunja/vikunja/pull/4667))
+- The import storage quota moved from `migration.vikunjafile.maxuserstorage` to [`migration.maxuserstorage`](/docs/config-options#1-migration-maxuserstorage). The old key still works and logs a deprecation warning. The quota (1 GB by default) now also applies to files imported from Trello, Todoist and Kaneo. ([#4520](https://github.com/go-vikunja/vikunja/pull/4520))
+- The API accepts at most 250 task IDs per bulk update request. ([#4754](https://github.com/go-vikunja/vikunja/pull/4754))
+- The frontend Sentry integration no longer records session replays. ([commit](https://github.com/go-vikunja/vikunja/commit/297250c42f0331c76b5c80d4ce8fe03d64888c4e))
+
+## Highlights
+
+Between all the security fixes, we did actually find the time to ship a bunch of features.
+
+### Mobile App
+
+Vikunja has a new mobile app. We rebuilt it from the ground up, and it's now in beta for Android.
+
+The biggest change: it keeps a copy of your projects and tasks on your phone, so it works offline. Check off tasks, create new ones or move cards on a Kanban board, and the app sends your changes once it can reach your server again. Reminders arrive on time without a connection too.
+
+<div class="not-prose my-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+	<Screenshot src="changelog/2.9.0-app-overview" width={270} class="rounded-xl border border-gray-200 dark:border-gray-700" alt="The app's Overview tab with an overdue task, a task due today and the tasks of the next seven days" />
+	<Screenshot src="changelog/2.9.0-app-kanban" width={270} class="rounded-xl border border-gray-200 dark:border-gray-700" alt="A project's Kanban board in the app, with tabs for the List, Gantt, Table and Kanban views" />
+	<Screenshot src="changelog/2.9.0-app-task-detail" width={270} class="rounded-xl border border-gray-200 dark:border-gray-700" alt="A task opened in the app, with a Mark as done button and its due date, priority, progress and labels" />
+	<Screenshot src="changelog/2.9.0-app-widget" width={270} class="rounded-xl border border-gray-200 dark:border-gray-700" alt="An Android home screen with the Vikunja widget listing the tasks of the next seven days with checkboxes" />
+</div>
+
+What else is in there:
+
+- The List, Kanban, Table and Gantt views you know from the web. Gantt is read-only for now.
+- Quick Add Magic: type a whole task in one line, with labels, project, priority and due date.
+- Swipe a task to check it off or give it a new due date, or select several tasks and change them at once.
+- Home-screen widgets with checkboxes, and reminders with Done and Snooze right in the notification.
+- Several accounts, also on different servers. A project someone shared with you by link opens without an account.
+- You sign in on your server's own page in the browser, so single sign-on and two-factor authentication work like on the web.
+- No ads, no analytics, no tracking.
+
+To try it, [join the beta on Google Play](https://play.google.com/apps/testing/io.vikunja.app) or install an APK from the [Download Server](https://dl.vikunja.io/app/1.0.0-beta.2/). You need Android 7.0 or newer and a server running at least Vikunja 2.3.0. If you have the previous app installed, the new one takes over your server and tries to keep you signed in.
+
+We're currently working on getting the app to iPhone and iPad. That will take a moment as Apple needs to review it.
+
+It's a beta, so expect a few rough edges. If you find one, please [open an issue](https://github.com/go-vikunja/app/issues). The [help page](/help/mobile) has all the details.
+
+### Bulk editing in list and table views
+
+While you could already edit tasks in bulk via the API for a long time, it was not possible to do that in the web UI. This gap is now closed. Now you can select several tasks in the list and table views and change them in one go. Ctrl/Cmd-click toggles a task, Shift-click selects a range, and `x` toggles the focused row.
+
+A toolbar at the bottom lets you mark the selection done, set a due date or priority, change assignees and labels, add them to your favorites, or move them to another project (and pick the Kanban bucket they land in). You can also select every task matching the current view, not only the ones loaded on the page.
+
+<Screenshot src="changelog/2.9.0-bulk-edit" alt="A project's list view with three tasks selected and the bulk edit toolbar at the bottom, with buttons to mark done, set due date, priority, assignees and labels, move and favorite" />
+
+It doesn't work on touch devices yet. ([#4535](https://github.com/go-vikunja/vikunja/pull/4535), [#4655](https://github.com/go-vikunja/vikunja/pull/4655), [#4663](https://github.com/go-vikunja/vikunja/pull/4663), [#4664](https://github.com/go-vikunja/vikunja/pull/4664))
+
+This has been requested quite a lot ([#114](https://github.com/go-vikunja/vikunja/issues/114), and in the forum [here](https://community.vikunja.io/t/selecting-multiple-tasks-to-edit-in-bulk/1211), [here](https://community.vikunja.io/t/move-multiple-tasks-in-bulk-to-new-list/1336) and [here](https://community.vikunja.io/t/can-you-assign-a-user-to-multiple-tasks-at-once/1129)), thank you for being patient with us.
+
+### A new task detail sidebar
+
+The sidebar in the task detail view used to be a bunch of buttons that each revealed a field somewhere else on the page. It's now a property panel: assignees, labels, priority, progress, dates, reminders, repeat and color are compact rows that always show their current value, and you edit them in place.
+
+Things you do once, like moving, duplicating or deleting the task, moved into a menu next to the done and favorite buttons. On mobile, the properties show above the description.
+
+<Screenshot src="changelog/2.9.0-task-sidebar" alt="The task detail view with the description on the left and the new sidebar on the right, listing assignees, labels, priority, progress, dates, reminders, repeat and color as rows with their current values" />
+
+This goes back to [a proposal in the community forum](https://community.vikunja.io/t/ux-proposal-task-detail-simplify-sidebar/4755). ([commit](https://github.com/go-vikunja/vikunja/commit/1a1dfc0676d8f3f418fd9ae8d020034049218bad))
+
+### Subproject tasks in list, table and Gantt views
+
+A project's views can now show the tasks of its subprojects alongside its own. You can set it per view or toggle it in the filter popup, and you can reorder subproject tasks between the parent's tasks in the list view.
+
+Thanks to [@mds08011](https://github.com/mds08011) for contributing this in [#2939](https://github.com/go-vikunja/vikunja/pull/2939), building on earlier work by [@JamesBatten](https://github.com/JamesBatten) in [#2272](https://github.com/go-vikunja/vikunja/pull/2272)!
+
+This was requested in [#1529](https://github.com/go-vikunja/vikunja/issues/1529) and in the forum, [here](https://community.vikunja.io/t/listing-subprojects-tasks/1567) and [here](https://community.vikunja.io/t/viewing-all-tasks-for-parent-project-and-sub-projects/2376).
+
+### Simple and advanced filters
+
+Writing a [filter query](/help/filters) is fine once you know the syntax, but it's a lot when all you want is "high priority, not done". Especially when you're not a developer and query languages are complicated.
+
+The filter editor now has a Simple mode with controls for the common cases: a search, completed and overdue tasks, a due date range, labels, assignees and a minimum priority. Advanced mode is the query input you already know. You can switch seamlessly between the two modes as long as the filters are compatible, filters that are too complex for Simple mode stay in Advanced. ([commit](https://github.com/go-vikunja/vikunja/commit/b74b637680ac3a4d49a1da7ef4191e472c9ba382))
+
+<Screenshot src="changelog/2.9.0-filter-editor" alt="The filter popup in Simple mode with a search field, checkboxes for completed and overdue tasks, a due date range, label and assignee pickers and a minimum priority" />
+
+### Task references
+
+Integrations can now attach references to a task: a pull request, an issue, a document, anything with a URL. They show up on the task as "Linked items", with an icon for the service and a status badge like "Open" or "Merged".
+We will do more with these references in an upcoming release. For now, we're excited to see what you'll build with this! 
+
+<Screenshot src="changelog/2.9.0-task-references" alt="The Linked items section of a task listing two GitHub pull requests with Merged and Open badges, a Figma design and a Google Drive file" />
+
+References are set through the API, the [MCP server](/help/mcp) or [veans](/docs/veans), so an agent working on a task can link the pull request it opened for it. ([#4557](https://github.com/go-vikunja/vikunja/pull/4557), [#4559](https://github.com/go-vikunja/vikunja/pull/4559), [#4560](https://github.com/go-vikunja/vikunja/pull/4560), [#4777](https://github.com/go-vikunja/vikunja/pull/4777), [#4778](https://github.com/go-vikunja/vikunja/pull/4778))
+
+### Cleaning up when someone loses access
+
+When you remove a user or team from a project, or move a project so that people lose access to it, Vikunja now asks what should happen to the webhooks and link shares they created there. You can delete or keep the webhooks and revoke the link shares. Webhooks you keep become yours if you can write to the project. Otherwise they're disabled until someone with access enables them again.
+
+<Screenshot src="changelog/2.9.0-access-cleanup" alt="The confirmation for removing a user from a team, listing what they lose and offering checkboxes to delete webhooks they own and revoke link shares they created" />
+
+Moving a project also removes the task assignments and subscriptions of everyone who lost access through the move. ([#4667](https://github.com/go-vikunja/vikunja/pull/4667), [#4668](https://github.com/go-vikunja/vikunja/pull/4668), [#4669](https://github.com/go-vikunja/vikunja/pull/4669), [#4670](https://github.com/go-vikunja/vikunja/pull/4670))
+
+### A rewritten CalDAV server
+
+Vikunja's [CalDAV](/help/caldav) support was built on a third-party library that made a lot of things hard to fix. Additionally, it was unmaintained for a while now: its last commit is from 2019, and we ended up patching our own fork of it. It's now implemented in Vikunja itself. Nothing should change for your client, except that more things work:
+
+- Clients asking for tasks in a time range now get only those. Before, the range was ignored. ([#4494](https://github.com/go-vikunja/vikunja/pull/4494))
+- The calendar color syncs with the project color in both directions. This also stops iOS Reminders from retrying the same request forever. ([#4478](https://github.com/go-vikunja/vikunja/pull/4478))
+- A pile of smaller fixes for descriptions, categories and change detection. ([#4732](https://github.com/go-vikunja/vikunja/pull/4732), [#4733](https://github.com/go-vikunja/vikunja/pull/4733), [#4734](https://github.com/go-vikunja/vikunja/pull/4734), [#4771](https://github.com/go-vikunja/vikunja/pull/4771))
+
+Tokens you create in the CalDAV settings are now regular API tokens that can only access CalDAV. You can name them and they expire, after 30 days by default. Existing CalDAV tokens keep working. ([#4755](https://github.com/go-vikunja/vikunja/pull/4755))
+In the future, we will remove the dedicated CalDAV tokens and only API tokens will work.
+
+### Attachments as a list or gallery
+
+Tasks with many attachments got very long. The attachments section can now be collapsed, and it can show the files as a compact list or a thumbnail gallery next to the existing detailed layout. ([#4468](https://github.com/go-vikunja/vikunja/pull/4468))
+
+<Screenshot src="changelog/2.9.0-attachments-gallery" alt="A task's attachments in gallery view, with thumbnails for two images and icons for a PDF and a spreadsheet" />
+
+Duplicating a task or project now shares the attached files with the copy instead of storing them a second time. ([#4774](https://github.com/go-vikunja/vikunja/pull/4774))
+
+### Smaller new things
+
+- You can now [import](/help/import-and-export) your Kaneo workspaces into Vikunja, with board columns, task relations, comments and attachments. ([#4516](https://github.com/go-vikunja/vikunja/pull/4516))
+- API tokens can be rotated from the settings. The token keeps its permissions and expiry and gets a new secret. ([#4510](https://github.com/go-vikunja/vikunja/pull/4510))
+- Tasks can be opened by their identifier, like `/tasks/PROJ-12` ([#4641](https://github.com/go-vikunja/vikunja/pull/4641)).
+- Project identifiers only need to be unique among the projects you can access, so someone else using `PROJ` no longer blocks you ([#4489](https://github.com/go-vikunja/vikunja/pull/4489)).
+- Searching for a task's ID now finds it. Thanks to [@Marck](https://github.com/Marck) for contributing this in [#4203](https://github.com/go-vikunja/vikunja/pull/4203)!
+- The emoji picker for reactions was rebuilt and finds emoji by what you mean. Searching for "visiting the dentist" gets you 🦷. The search runs in your browser. ([#4654](https://github.com/go-vikunja/vikunja/pull/4654))
+- Code blocks in descriptions and comments have a copy button. ([commit](https://github.com/go-vikunja/vikunja/commit/0b0b424e83f99f272709aaa8fb7e1c94962d2587))
+- Kanban cards and the task tooltip show when a task was last changed. Thanks to [@HannesOberreiter](https://github.com/HannesOberreiter) for contributing this in [#4385](https://github.com/go-vikunja/vikunja/pull/4385) and [#4386](https://github.com/go-vikunja/vikunja/pull/4386)!
+- Tasks on the overview are sorted by priority within the same due date. Thanks to [@confiks](https://github.com/confiks) for contributing this in [#4370](https://github.com/go-vikunja/vikunja/pull/4370)!
+- The relation search now keeps the "create new task" option pinned (thanks to [@winkelement](https://github.com/winkelement) for contributing this in [#4057](https://github.com/go-vikunja/vikunja/pull/4057)!) and suggests recently updated tasks before you type ([commit](https://github.com/go-vikunja/vikunja/commit/23a7ba51190d38755e487734a8da666cd2477732)).
+- Shared projects get an icon in the sidebar and on project cards ([#4487](https://github.com/go-vikunja/vikunja/pull/4487)), and clicking the project title in the header opens its settings ([#4781](https://github.com/go-vikunja/vikunja/pull/4781)).
+- The MCP server comes with four workflow skills (plan my day, tidy board, brain dump, weekly review) and a tool that tells the agent who you are and which timezone you're in. ([#4511](https://github.com/go-vikunja/vikunja/pull/4511))
+- Admins can edit a user's general settings from the admin panel. ([commit](https://github.com/go-vikunja/vikunja/commit/d2b981ac57e022eb6b6c3b16117d4f8ee6260123))
+- New [`mailer.forcestarttls`](/docs/config-options#1-mailer-forcestarttls) setting to refuse sending mail over an unencrypted connection. ([#4769](https://github.com/go-vikunja/vikunja/pull/4769))
+- New [`service.restrictsearchtoexternalteams`](/docs/config-options#1-service-restrictsearchtoexternalteams) setting, so users who are in teams from your identity provider only find users they share a team with. ([commit](https://github.com/go-vikunja/vikunja/commit/4f199febe4d524e6723d505eec38ebeee62f71dc))
+- [Pro](/docs/pro) licenses can be verified offline, for instances that can't reach the license server. ([#4447](https://github.com/go-vikunja/vikunja/pull/4447))
+
+## Smaller fixes and improvements
+
+- Quick Add Magic got a round of parsing fixes: repeat words work in any case, date words are only matched as whole words, and a label is no longer cut out of a longer word in the title. Thanks to [@Xnadir](https://github.com/Xnadir) for contributing these in [#4399](https://github.com/go-vikunja/vikunja/pull/4399), [#4400](https://github.com/go-vikunja/vikunja/pull/4400), [#4414](https://github.com/go-vikunja/vikunja/pull/4414) and [#4422](https://github.com/go-vikunja/vikunja/pull/4422)!
+- Gantt bars are no longer drawn a day late after the clocks change in autumn. Thanks to [@orion-406](https://github.com/orion-406) for contributing this in [#4359](https://github.com/go-vikunja/vikunja/pull/4359)!
+- Bare URLs in existing task descriptions are clickable. Thanks to [@melroy89](https://github.com/melroy89) for contributing this in [#4660](https://github.com/go-vikunja/vikunja/pull/4660)!
+- Pasting a list indented with tabs into the add task input now creates subtasks, like it already did with spaces. Thanks to [@Xnadir](https://github.com/Xnadir) for contributing this in [#4419](https://github.com/go-vikunja/vikunja/pull/4419)!
+- Edits to a task's title or description no longer get reverted when another save happens at the same moment. ([#4673](https://github.com/go-vikunja/vikunja/pull/4673))
+- Kanban buckets load their remaining tasks after you move tasks out of them, same as if you scrolled a bucket. ([#4526](https://github.com/go-vikunja/vikunja/pull/4526))
+- Due dates imported from Microsoft To Do land on the intended day. ([#4675](https://github.com/go-vikunja/vikunja/pull/4675))
+- Vikunja handles a busy database better: health checks no longer get stuck, and the server doesn't exit when it can't get a connection. ([#4729](https://github.com/go-vikunja/vikunja/pull/4729), [#4679](https://github.com/go-vikunja/vikunja/pull/4679))
+- The macOS desktop builds are now signed and notarized, so that you can download and install the .dmg without any workarounds. ([#4580](https://github.com/go-vikunja/vikunja/pull/4580))
+- Logging in with OpenID or LDAP is faster when you sync many teams. ([#4677](https://github.com/go-vikunja/vikunja/pull/4677))
+
+## New to Vikunja?
+
+Vikunja is the open-source, self-hostable to-do app.
+It lets you organize all kinds of things, from your shopping list to a multi-month project with multiple team members.
+Different ways to view, filter and share your tasks make this a breeze.
+
+Check out [the features page](https://vikunja.io/features) to learn more about all of its features.
+
+## How to Upgrade
+
+To get the upgrade, simply replace the Vikunja binary with the new release from the [downloads page](https://dl.vikunja.io/vikunja/v2.9.0/) or pull the `:latest` docker image.
+
+You can also check out [the update docs](/docs/installing#updating) for more information about the process.
+
+## Closing
+
+As usual, you can find the full changelog [in the GitHub repo](https://github.com/go-vikunja/vikunja/blob/main/CHANGELOG.md#290---2026-12-18).
+
+If you have any questions about this release, please reach out either [in the community forum](https://community.vikunja.io), [Bluesky](https://bsky.app/profile/vikunja.io), or [Mastodon](https://social.linux.pizza/@vikunja).
+
+Thank you for using Vikunja, and I look forward to bringing you more enhancements in future updates!

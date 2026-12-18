@@ -22,8 +22,9 @@ let image: ImageMetadata
 let darkImage: ImageMetadata | null = null
 
 if (typeof src === 'string') {
-  // String src: resolve from help directory by filename
-  const imagePath = `/src/assets/images/help/${src}.png`
+  // A bare name is a help screenshot; "changelog/2.9.0-foo" picks another image directory.
+  const name = src.includes('/') ? src : `help/${src}`
+  const imagePath = `/src/assets/images/${name}.png`
   const resolved = images[imagePath]?.default
   if (!resolved) {
     throw new Error(`Screenshot: image not found: ${imagePath}`)
@@ -31,7 +32,7 @@ if (typeof src === 'string') {
   image = resolved
 
   // Auto-discover dark variant by convention
-  const darkImagePath = `/src/assets/images/help/${src}-dark.png`
+  const darkImagePath = `/src/assets/images/${name}-dark.png`
   darkImage = images[darkImagePath]?.default ?? null
 } else {
   // ImageMetadata src: use directly (from ESM imports in .astro files)
