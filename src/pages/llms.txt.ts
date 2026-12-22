@@ -2,6 +2,7 @@ import type {APIRoute} from 'astro'
 import {getLlmsSections, llmsLink} from '../helpers/llms'
 
 const comparisons = [
+	['microsoft-todo', 'Microsoft To Do'],
 	['notion', 'Notion'],
 	['planka', 'Planka'],
 	['todoist', 'Todoist'],
