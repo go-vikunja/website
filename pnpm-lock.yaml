@@ -64,7 +64,7 @@ importers:
         version: 0.42.0
       minisearch:
         specifier: ^7.2.0
-        version: 7.2.0
+        version: 7.3.0
       rehype-autolink-headings:
         specifier: ^7.1.0
         version: 7.1.0
@@ -2270,8 +2270,8 @@ packages:
       kerberos:
         optional: true
 
-  minisearch@7.2.0:
-    resolution: {integrity: sha512-dqT2XBYUOZOiC5t2HRnwADjhNS2cecp9u+TJRiJ1Qp/f5qjkeT5APcGPjHw+bz89Ms8Jp+cG4AlE+QZ/QnDglg==}
+  minisearch@7.3.0:
+    resolution: {integrity: sha512-dFOn261UbRa6cNNnqBCclMQhxfsCKj1RoiYADll9z38mk0Usk791AASyc3iznUCXTmzRu7W0Gpd+tQJ6hlzKdQ==}
 
   mri@1.2.0:
     resolution: {integrity: sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA==}
@@ -5511,7 +5511,7 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  minisearch@7.2.0: {}
+  minisearch@7.3.0: {}
 
   mri@1.2.0: {}
 
