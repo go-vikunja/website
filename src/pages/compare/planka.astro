@@ -27,7 +27,7 @@ const faqs = [
     },
     {
         question: 'My Planka admin account was SSO-based and I am locked out. What now?',
-        answer: 'Planka 2.2.0 deactivates SSO-only users because they no longer have a password login. Planka documents how to [create a new admin user](https://docs.planka.cloud/docs/configuration/admin-user) via environment variables, so do that first to regain access and get your data out. In Vikunja, OIDC users are regular users: they can be admins, they can be added to teams, and switching auth methods does not deactivate anyone.',
+        answer: 'Planka 2.2.0 deactivates SSO-only users because they no longer have a password login. Planka documents how to [create a new admin user](https://docs.planka.cloud/docs/configuration/admin-user) via environment variables, so do that first to regain access and get your data out. In Vikunja, OIDC users are regular users: they can be project admins, they can be added to teams, and local users can [link an SSO login](/help/settings#linked-accounts) to the account they already have.',
     },
 ]
 
@@ -57,7 +57,7 @@ export const meta = {
 
         <section class="max-w-3xl mx-auto mt-16 text-lg text-gray-700 dark:text-gray-300">
             <p>
-                Planka is a good Kanban board. It's fast, looks clean, and a lot of homelabs and small
+                Planka is a good Kanban board. It looks clean, updates in real time, and a lot of homelabs and small
                 teams run it. In August 2026 the project
                 <a href="https://github.com/plankanban/planka/issues/1754" target="_blank" rel="nofollow noreferrer noopener" class="underline">moved OIDC/SSO out of the Community edition</a>
                 and into the paid Pro edition. Version 2.2.0 shipped without it, and users who
@@ -110,7 +110,7 @@ export const meta = {
                 </li>
             </ul>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
-                As of December 2026.
+                As of January 1, 2027.
             </p>
         </section>
 
@@ -164,10 +164,10 @@ export const meta = {
                     </p>
                 </div>
                 <div>
-                    <h3 class="font-display text-xl">CalDAV, mobile, and a full API</h3>
+                    <h3 class="font-display text-xl">Your tasks in the apps on your phone</h3>
                     <p class="mt-2">
-                        <a href="/help/caldav" class="underline">CalDAV support</a> puts your tasks in
-                        Thunderbird, Apple Reminders, or any CalDAV client. Vikunja works as a
+                        <a href="/help/caldav" class="underline">CalDAV support</a> means your tasks show up in
+                        Apple Reminders, Tasks.org, or OpenTasks with DAVx5. Vikunja also works as a
                         progressive web app on your phone, and the
                         <a href="/docs/api-documentation" class="underline">REST API</a> has full OpenAPI docs.
                     </p>
@@ -219,7 +219,7 @@ export const meta = {
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Importers</td>
-                            <td class="py-3 px-4 text-balance">Planka, Trello, WeKan, Todoist, TickTick, Microsoft To Do, CSV</td>
+                            <td class="py-3 px-4 text-balance">Planka, Trello, WeKan, Todoist, TickTick, Microsoft To Do, Kaneo, CSV</td>
                             <td class="py-3 px-4">Trello</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
@@ -277,7 +277,8 @@ export const meta = {
             </p>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
                 Trying Planka Pro on an existing install? The upgrade is one-way, and once the 30-day trial
-                expires your boards are hidden until you buy a key, so test on a copy
+                expires your boards are hidden until you buy a key, so test on a copy. The supported
+                versions are 2.1.0 to 2.2.1, so if you're already on 2.3 you can't upgrade yet
                 (<a href="https://planka.app/trial" target="_blank" rel="nofollow noreferrer noopener" class="underline">Planka's trial page</a>).
             </p>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
@@ -287,7 +288,7 @@ export const meta = {
             </p>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
                 Planka prices from <a href="https://planka.app/pricing" target="_blank" rel="nofollow noreferrer noopener" class="underline">planka.app</a>
-                as of December 2, 2026, excluding VAT. See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
+                as of January 1, 2027, excluding VAT. See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
             </p>
         </section>
 
