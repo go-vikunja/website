@@ -27,7 +27,7 @@ const faqs = [
     },
     {
         question: 'Will my WeKan data come across cleanly?',
-        answer: 'Each board becomes a Vikunja project. Lists become buckets, cards become tasks, and labels, checklists, comments, and dates come along. You\'ll want to double-check a board or two after import, but in most cases everything lands where you expect it.',
+        answer: 'Each board becomes a Vikunja project. Lists become buckets, cards become tasks, and labels, checklists, comments, and start and due dates come along. Swimlanes and card members don\'t. You\'ll want to double-check a board or two after import, but in most cases everything lands where you expect it.',
     },
 ]
 
@@ -65,9 +65,9 @@ export const meta = {
                 <a href="https://github.com/wekan/wekan/issues/6255" target="_blank" rel="nofollow noreferrer noopener" class="underline">LDAP login</a> and
                 <a href="https://github.com/wekan/wekan/issues/6265" target="_blank" rel="nofollow noreferrer noopener" class="underline">labels</a>
                 had regressions in the v8 series. Those issues are closed now, and WeKan has
-                moved on to v13 with a new release almost every day: more than 35 since early
-                November 2026, according to its
-                <a href="https://github.com/wekan/wekan/blob/main/CHANGELOG-big.md" target="_blank" rel="nofollow noreferrer noopener" class="underline">changelog</a>.
+                moved on to v14, with
+                <a href="https://github.com/wekan/wekan/releases" target="_blank" rel="nofollow noreferrer noopener" class="underline">almost 90 releases</a>
+                in December 2026 alone.
                 Maintaining open-source software solo is hard (I know the feeling), and that
                 pace brings a lot of new features. But if your team depends on their board
                 every day, you need something stable.
@@ -86,21 +86,21 @@ export const meta = {
         </section>
 
         <section class="max-w-3xl mx-auto mt-20">
-            <h2 class="font-display text-3xl mb-4">Why people are looking for alternatives</h2>
+            <h2 class="font-display text-3xl mb-4">Why people went looking for alternatives</h2>
             <p class="text-gray-600 dark:text-gray-400 mb-8">
-                These are some of the concerns WeKan users have raised on GitHub:
+                These are some of the concerns WeKan users raised on GitHub about v8:
             </p>
             <div class="space-y-6">
                 <blockquote class="border-l-4 border-gray-300 dark:border-gray-600 pl-4 italic text-gray-600 dark:text-gray-400">
                     "Many of us have end users depending on WeKan daily. When the UI breaks, they flood us with support requests."
                     <footer class="mt-2 not-italic text-sm text-gray-500 dark:text-gray-500">&mdash;
-                        <a href="https://github.com/wekan/wekan/issues/6018#issuecomment-3558873741" target="_blank" rel="nofollow noreferrer noopener" class="underline">GitHub issue #6018</a>
+                        <a href="https://github.com/wekan/wekan/issues/6018#issuecomment-3558873741" target="_blank" rel="nofollow noreferrer noopener" class="underline">GitHub issue #6018</a>, November 2025
                     </footer>
                 </blockquote>
                 <blockquote class="border-l-4 border-gray-300 dark:border-gray-600 pl-4 italic text-gray-600 dark:text-gray-400">
                     "Latest versions UI is broken [...] and it looks like a samsung smartphone UI or something that is just not professional."
                     <footer class="mt-2 not-italic text-sm text-gray-500 dark:text-gray-500">&mdash;
-                        <a href="https://github.com/wekan/wekan/issues/6066#issuecomment-3745105132" target="_blank" rel="nofollow noreferrer noopener" class="underline">GitHub issue #6066</a>
+                        <a href="https://github.com/wekan/wekan/issues/6066#issuecomment-3745105132" target="_blank" rel="nofollow noreferrer noopener" class="underline">GitHub issue #6066</a>, January 2026
                     </footer>
                 </blockquote>
             </div>
@@ -110,17 +110,18 @@ export const meta = {
             <h2 class="font-display text-3xl mb-4">What changes when you switch</h2>
             <div class="max-w-3xl text-gray-700 dark:text-gray-300 space-y-6">
                 <div>
-                    <h3 class="font-display text-xl">Updates you can actually install</h3>
+                    <h3 class="font-display text-xl">Updates you can keep up with</h3>
                     <p class="mt-2">
-                        Every Vikunja release has a <a href="/changelog" class="underline">detailed changelog</a>.
-                        Breaking changes are documented before they land. Upgrades don't hang your database
-                        or break your login screen. You stop treating "don't touch it" as an ops strategy.
+                        Vikunja gets a new release every few weeks, and each one has a
+                        <a href="/changelog" class="underline">detailed changelog</a> with upgrade instructions.
+                        Keeping up means reading a post or two a month, so you can stop treating
+                        "don't touch it" as an ops strategy.
                     </p>
                 </div>
                 <div>
                     <h3 class="font-display text-xl">Four views on the same data</h3>
                     <p class="mt-2">
-                        WeKan's <a href="https://github.com/wekan/wekan/blob/main/docs/Features/Board-Header/README.md" target="_blank" rel="nofollow noreferrer noopener" class="underline">Board View menu</a>
+                        WeKan's <a href="https://wekan.fi/docs/Features/Board-Header/" target="_blank" rel="nofollow noreferrer noopener" class="underline">Board View menu</a>
                         has more than 50 views, from swimlanes and calendars to Gantt charts and Scrum reports.
                         Vikunja keeps it to <a href="/help/views" class="underline">List, Kanban, Gantt, and Table</a>
                         on the same data, which I think is easier to learn. Your project manager uses Gantt while your developers
@@ -128,11 +129,12 @@ export const meta = {
                     </p>
                 </div>
                 <div>
-                    <h3 class="font-display text-xl">A clean, consistent UI</h3>
+                    <h3 class="font-display text-xl">A clean UI on desktop and mobile</h3>
                     <p class="mt-2">
                         Vikunja's interface is designed for desktop and mobile alike.
-                        It looks clean, stays consistent across updates, and won't surprise
-                        your team after an upgrade.
+                        I do change it, most recently the
+                        <a href="/changelog/vikunja-2.9.0-was-released#a-new-task-detail-sidebar" class="underline">task sidebar in 2.9</a>,
+                        but the release post shows your team what moved.
                     </p>
                 </div>
                 <div>
@@ -147,7 +149,7 @@ export const meta = {
                     <h3 class="font-display text-xl">CalDAV and a full API</h3>
                     <p class="mt-2">
                         <a href="/help/caldav" class="underline">CalDAV support</a> means your tasks
-                        show up in Thunderbird, Apple Reminders, or any CalDAV client.
+                        show up in Apple Reminders, Tasks.org, or OpenTasks with DAVx5.
                         The <a href="/docs/api-documentation" class="underline">REST API</a> has full OpenAPI docs,
                         so you can integrate Vikunja into your existing workflows.
                     </p>
@@ -214,13 +216,13 @@ export const meta = {
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Due dates</td>
-                            <td class="py-3 px-4 text-balance">Start date, end date, repeating</td>
+                            <td class="py-3 px-4 text-balance">Start, due, and end dates, repeating</td>
                             <td class="py-3 px-4">Received, start, due, and end dates, repeating</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium text-balance">Quick add (natural language)</td>
                             <td class="py-3 px-4">Yes</td>
-                            <td class="py-3 px-4">Due dates from card titles</td>
+                            <td class="py-3 px-4"><a href="https://wekan.fi/docs/Features/Cards/Dates/Due-Date-From-Title/" target="_blank" rel="nofollow noreferrer noopener" class="underline">Due dates from card titles</a></td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Assignees</td>
@@ -229,13 +231,13 @@ export const meta = {
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Labels</td>
-                            <td class="py-3 px-4">Global and per-project</td>
-                            <td class="py-3 px-4">Per-board</td>
+                            <td class="py-3 px-4">Shared across projects</td>
+                            <td class="py-3 px-4">Per-board, plus <a href="https://wekan.fi/docs/Features/Admin-Panel/Settings/Shared-Labels/" target="_blank" rel="nofollow noreferrer noopener" class="underline">shared labels</a> set by an admin</td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Saved filters</td>
                             <td class="py-3 px-4">Yes</td>
-                            <td class="py-3 px-4">Named board filters</td>
+                            <td class="py-3 px-4"><a href="https://wekan.fi/docs/Features/Board-Sidebar/Filter/" target="_blank" rel="nofollow noreferrer noopener" class="underline">Named board filters</a></td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">File attachments</td>
@@ -245,7 +247,7 @@ export const meta = {
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">Link sharing</td>
                             <td class="py-3 px-4">Yes (read, write, admin)</td>
-                            <td class="py-3 px-4">Public board links</td>
+                            <td class="py-3 px-4"><a href="https://wekan.fi/docs/Features/Board-Header/Visibility/" target="_blank" rel="nofollow noreferrer noopener" class="underline">Public board links</a></td>
                         </tr>
                         <tr class="border-b border-gray-100 dark:border-gray-800">
                             <td class="py-3 px-4 font-medium">SSO / OIDC</td>
@@ -256,6 +258,11 @@ export const meta = {
                             <td class="py-3 px-4 font-medium">Webhooks</td>
                             <td class="py-3 px-4">Yes</td>
                             <td class="py-3 px-4">Global and per-board outgoing webhooks</td>
+                        </tr>
+                        <tr class="border-b border-gray-100 dark:border-gray-800">
+                            <td class="py-3 px-4 font-medium">Importers</td>
+                            <td class="py-3 px-4 text-balance">WeKan, Planka, Trello, Todoist, TickTick, Microsoft To Do, Kaneo, CSV</td>
+                            <td class="py-3 px-4 text-balance"><a href="https://wekan.fi/docs/Features/Board-Sidebar/Board-Settings/Import-Export/External-Tools/" target="_blank" rel="nofollow noreferrer noopener" class="underline">More than 50 tools</a>, including Trello, Jira, and Vikunja</td>
                         </tr>
                         <tr>
                             <td class="py-3 px-4 font-medium">Import from WeKan</td>
@@ -277,11 +284,11 @@ export const meta = {
             </p>
             <p class="text-gray-700 dark:text-gray-300 mt-4">
                 WeKan also runs a free hosted app with regular user accounts. Paid hosting in Finland
-                is 50&nbsp;&euro; a year, billed yearly only, and adds the admin panel and a custom domain.
+                is 50&nbsp;&euro; a year and adds the admin panel and a custom domain.
                 It's sold to businesses only, and payments are final with no refunds.
             </p>
             <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
-                <a href="https://wekan.fi/saas/" target="_blank" rel="nofollow noreferrer noopener" class="underline">WeKan hosting prices</a> as of December 2, 2026. WeKan's prices exclude VAT
+                <a href="https://wekan.fi/saas/" target="_blank" rel="nofollow noreferrer noopener" class="underline">WeKan hosting prices</a> as of January 1, 2027. WeKan's prices exclude VAT
                 (<a href="https://wekan.fi/commercial-support/" target="_blank" rel="nofollow noreferrer noopener" class="underline">billing terms</a>):
                 EU business customers pay 0% under reverse charge, Finnish customers add 25.5%.
                 See <a href="/pricing" class="underline">Vikunja pricing</a> for details.
